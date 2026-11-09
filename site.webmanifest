@@ -1,0 +1,18 @@
+{
+  "name": "Home Bucha",
+  "short_name": "Home Bucha",
+  "description": "Naturally sparkling kombucha I brew in Phuket",
+  "start_url": "/?lang=en",
+  "display": "standalone",
+  "background_color": "#f7e2c8",
+  "theme_color": "#f7e2c8",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "873x975",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
