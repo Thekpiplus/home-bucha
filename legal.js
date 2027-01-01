@@ -21,8 +21,9 @@ const legalCopy = {
 
 const termsCopy = {
   en: {
-    title: "Terms & Conditions | Home Bucha",
-    description: "Terms for buying and enquiring about Home Bucha craft kombucha in Phuket.",
+    title: "Terms & Conditions | Home Bucha Phuket",
+    description:
+      "Terms for buying Home Bucha craft kombucha in Phuket: storage, orders, wholesale, Sunday Market sales, and website information.",
     h1: "Terms & Conditions",
     sections: [
       {
@@ -60,8 +61,9 @@ const termsCopy = {
     ],
   },
   th: {
-    title: "ข้อกำหนดและเงื่อนไข | Home Bucha",
-    description: "เงื่อนไขการสั่งซื้อและสอบถามคอมบูชา Home Bucha ที่ภูเก็ต",
+    title: "ข้อกำหนดและเงื่อนไข | Home Bucha ภูเก็ต",
+    description:
+      "ข้อกำหนดการซื้อคอมบูชา Home Bucha ที่ภูเก็ต ทั้งการเก็บรักษา การสั่งซื้อ ขายส่ง การขายที่ตลาดวันอาทิตย์ และข้อมูลบนเว็บ",
     h1: "ข้อกำหนดและเงื่อนไข",
     sections: [
       {
@@ -102,8 +104,9 @@ const termsCopy = {
 
 const privacyCopy = {
   en: {
-    title: "Privacy Policy | Home Bucha",
-    description: "How Home Bucha handles contact and website privacy in Phuket.",
+    title: "Privacy Policy | Home Bucha Phuket",
+    description:
+      "How Home Bucha in Phuket handles contact messages, the enquiry form, language storage, and third-party maps or videos on this site.",
     h1: "Privacy Policy",
     sections: [
       {
@@ -141,8 +144,9 @@ const privacyCopy = {
     ],
   },
   th: {
-    title: "นโยบายความเป็นส่วนตัว | Home Bucha",
-    description: "Home Bucha จัดการข้อมูลการติดต่อและความเป็นส่วนตัวบนเว็บอย่างไร",
+    title: "นโยบายความเป็นส่วนตัว | Home Bucha ภูเก็ต",
+    description:
+      "นโยบายความเป็นส่วนตัวของ Home Bucha ที่ภูเก็ต ว่าเว็บจัดการข้อความ ฟอร์มสอบถาม การจำภาษา และแผนที่หรือคลิปจากบริการอื่นอย่างไร",
     h1: "นโยบายความเป็นส่วนตัว",
     sections: [
       {
@@ -283,6 +287,8 @@ function renderLegalPage(pageCopy) {
   setAttr('link[rel="canonical"]', "href", pageUrl);
   setAttr('meta[property="og:title"]', "content", content.title);
   setAttr('meta[property="og:description"]', "content", content.description);
+  setAttr('meta[name="twitter:title"]', "content", content.title);
+  setAttr('meta[name="twitter:description"]', "content", content.description);
   setAttr('meta[property="og:url"]', "content", pageUrl);
   setAttr('meta[property="og:locale"]', "content", currentLang === "th" ? "th_TH" : "en_TH");
 

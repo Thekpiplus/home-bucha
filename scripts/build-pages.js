@@ -10,36 +10,42 @@ const homeMeta = {
     title: "Kombucha in Phuket | Home Bucha",
     description:
       "I brew craft kombucha in Phuket — Home Bucha. Naturally sparkling tea: Original, Passion Fruit, Pandan and more at Sunday Market Old Town. Call, LINE, Instagram or email.",
+    h1: "Naturally sparkling kombucha, brewed in Phuket",
   },
   th: {
     title: "คอมบูชาหมักเองที่ภูเก็ต | Home Bucha",
     description:
       "Home Bucha คอมบูชาหมักเองที่ภูเก็ต ชาหมักรสเปรี้ยวสดชื่น ซ่าเบา ๆ รสดั้งเดิม เสาวรส ใบเตย และอีกหลายรส ที่ตลาดวันอาทิตย์เมืองเก่า ทัก LINE อีเมล หรือโทร 088-392-2276",
+    h1: "คอมบูชาหมักเองที่ภูเก็ต",
   },
 };
 
 const legalMeta = {
   privacy: {
     en: {
-      title: "Privacy Policy | Home Bucha",
-      description: "How Home Bucha handles contact and website privacy in Phuket.",
+      title: "Privacy Policy | Home Bucha Phuket",
+      description:
+        "How Home Bucha in Phuket handles contact messages, the enquiry form, language storage, and third-party maps or videos on this site.",
       h1: "Privacy Policy",
     },
     th: {
-      title: "นโยบายความเป็นส่วนตัว | Home Bucha",
-      description: "Home Bucha จัดการข้อมูลการติดต่อและความเป็นส่วนตัวบนเว็บอย่างไร",
+      title: "นโยบายความเป็นส่วนตัว | Home Bucha ภูเก็ต",
+      description:
+        "นโยบายความเป็นส่วนตัวของ Home Bucha ที่ภูเก็ต ว่าเว็บจัดการข้อความ ฟอร์มสอบถาม การจำภาษา และแผนที่หรือคลิปจากบริการอื่นอย่างไร",
       h1: "นโยบายความเป็นส่วนตัว",
     },
   },
   terms: {
     en: {
-      title: "Terms & Conditions | Home Bucha",
-      description: "Terms for buying and enquiring about Home Bucha craft kombucha in Phuket.",
+      title: "Terms & Conditions | Home Bucha Phuket",
+      description:
+        "Terms for buying Home Bucha craft kombucha in Phuket: storage, orders, wholesale, Sunday Market sales, and website information.",
       h1: "Terms & Conditions",
     },
     th: {
-      title: "ข้อกำหนดและเงื่อนไข | Home Bucha",
-      description: "เงื่อนไขการสั่งซื้อและสอบถามคอมบูชา Home Bucha ที่ภูเก็ต",
+      title: "ข้อกำหนดและเงื่อนไข | Home Bucha ภูเก็ต",
+      description:
+        "ข้อกำหนดการซื้อคอมบูชา Home Bucha ที่ภูเก็ต ทั้งการเก็บรักษา การสั่งซื้อ ขายส่ง การขายที่ตลาดวันอาทิตย์ และข้อมูลบนเว็บ",
       h1: "ข้อกำหนดและเงื่อนไข",
     },
   },
@@ -165,6 +171,10 @@ function localizeHome(html, lang) {
       /<meta name="twitter:description" content="[^"]*" \/>/,
       `<meta name="twitter:description" content="${meta.description}" />`
     )
+    .replace(
+      /<h1 id="hero-heading"[^>]*>[\s\S]*?<\/h1>/,
+      `<h1 id="hero-heading" data-i18n="hero.title">${meta.h1}</h1>`
+    )
     .replaceAll('href="/terms/"', `href="${pagePath(lang, "terms")}"`)
     .replaceAll('href="/privacy/"', `href="${pagePath(lang, "privacy")}"`)
     .replaceAll('href="/"', `href="${pagePath(lang, "home")}"`)
@@ -211,6 +221,14 @@ function localizeLegal(html, lang, page) {
       /<meta property="og:locale" content="[^"]*" \/>/,
       `<meta property="og:locale" content="${lang === "th" ? "th_TH" : "en_TH"}" />`
     )
+    .replace(
+      /<meta name="twitter:title" content="[^"]*" \/>/,
+      `<meta name="twitter:title" content="${meta.title}" />`
+    )
+    .replace(
+      /<meta name="twitter:description" content="[^"]*" \/>/,
+      `<meta name="twitter:description" content="${meta.description}" />`
+    )
     .replace(/<h1 id="legal-title">[\s\S]*?<\/h1>/, `<h1 id="legal-title">${meta.h1}</h1>`)
     .replaceAll('href="/"', `href="${pagePath(lang, "home")}"`)
     .replaceAll('href="/terms/"', `href="${pagePath(lang, "terms")}"`)
@@ -230,7 +248,8 @@ function redirectPage(target) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="canonical" href="${origin}${target}" />
   <meta http-equiv="refresh" content="0; url=${target}" />
-  <title>Home Bucha</title>
+  <meta name="robots" content="noindex, follow" />
+  <title>Redirecting to Home Bucha</title>
   <script>location.replace(${JSON.stringify(target)} + location.hash);</script>
 </head>
 <body>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found | Home Bucha</title>
-  <meta name="description" content="This Home Bucha page could not be found. Go back to the homepage." />
+  <meta name="description" content="This Home Bucha page could not be found. Return to the homepage for craft kombucha brewed in Phuket." />
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#f7e2c8" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -53,6 +53,7 @@
     const copy = {
       en: {
         title: "Page not found | Home Bucha",
+        description: "This Home Bucha page could not be found. Return to the homepage for craft kombucha brewed in Phuket.",
         kicker: "404",
         heading: "This page is missing",
         body: "The link may be old or mistyped. You can go back to the Home Bucha homepage.",
@@ -63,6 +64,7 @@
       },
       th: {
         title: "ไม่พบหน้านี้ | Home Bucha",
+        description: "ไม่พบหน้านี้ของ Home Bucha กลับไปหน้าแรกเพื่อดูคอมบูชาหมักเองที่ภูเก็ต",
         kicker: "404",
         heading: "ไม่พบหน้านี้",
         body: "ลิงก์นี้อาจเก่าหรือพิมพ์ผิด กลับไปหน้าแรกของ Home Bucha ได้เลย",
@@ -81,6 +83,8 @@
 
     document.documentElement.lang = lang;
     document.title = strings.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute("content", strings.description);
     document.getElementById("not-found-kicker").textContent = strings.kicker;
     document.getElementById("not-found-title").textContent = strings.heading;
     document.getElementById("not-found-copy").textContent = strings.body;
