@@ -776,6 +776,10 @@ function setupNav() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeNav();
   });
+
+  window.addEventListener("resize", () => {
+    if (window.matchMedia("(min-width: 1200px)").matches) closeNav();
+  });
 }
 
 function setupReveal() {

@@ -1,6 +1,8 @@
 RewriteEngine On
 ErrorDocument 404 /404.html
 
+AddType application/manifest+json .webmanifest
+
 # Browsers still request /favicon.ico
 RewriteRule ^favicon\.ico$ /images/favicon-32.webp [L]
 

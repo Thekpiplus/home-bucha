@@ -63,6 +63,7 @@ const termsCopy = {
       {
         h: "8. Contact",
         p: "Questions: homebucha.phuket@gmail.com · 088-392-2276 · LINE https://lin.ee/Ny1SDnQ · Instagram @homebucha.phuket",
+        html: true,
       },
     ],
   },
@@ -103,6 +104,7 @@ const termsCopy = {
       {
         h: "8. ติดต่อ",
         p: "สอบถาม: homebucha.phuket@gmail.com · โทร 088-392-2276 · LINE https://lin.ee/Ny1SDnQ · Instagram @homebucha.phuket",
+        html: true,
       },
     ],
   },
@@ -142,6 +144,7 @@ const privacyCopy = {
       {
         h: "7. Your requests",
         p: "To ask about personal data you sent me directly, email homebucha.phuket@gmail.com or message on LINE.",
+        html: true,
       },
       {
         h: "8. Updates",
@@ -182,6 +185,7 @@ const privacyCopy = {
       {
         h: "7. การขอข้อมูล",
         p: "ถ้าอยากสอบถามเรื่องข้อมูลที่ส่งมาหาผมโดยตรง อีเมล homebucha.phuket@gmail.com หรือทักทาง LINE ได้ครับ",
+        html: true,
       },
       {
         h: "8. การอัปเดต",
@@ -190,6 +194,35 @@ const privacyCopy = {
     ],
   },
 };
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function linkifyLegal(text) {
+  return escapeHtml(text)
+    .replace(
+      /homebucha\.phuket@gmail\.com/g,
+      '<a href="mailto:homebucha.phuket@gmail.com">homebucha.phuket@gmail.com</a>'
+    )
+    .replace(/088-392-2276/g, '<a href="tel:+66883922276">088-392-2276</a>')
+    .replace(
+      /https:\/\/lin\.ee\/Ny1SDnQ/g,
+      '<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">lin.ee/Ny1SDnQ</a>'
+    )
+    .replace(
+      /@homebucha\.phuket/g,
+      '<a href="https://www.instagram.com/homebucha.phuket/" target="_blank" rel="noopener noreferrer">@homebucha.phuket</a>'
+    )
+    .replace(
+      /\bLINE\b/g,
+      '<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">LINE</a>'
+    );
+}
 
 function pagePath(lang, page) {
   const prefix = lang === "th" ? "/th" : "";
@@ -333,8 +366,8 @@ function renderLegalPage(pageCopy) {
       .map(
         (section) => `
       <section class="legal-block">
-        <h2>${section.h}</h2>
-        <p>${section.p}</p>
+        <h2>${escapeHtml(section.h)}</h2>
+        <p>${section.html ? linkifyLegal(section.p) : escapeHtml(section.p)}</p>
       </section>
     `
       )

@@ -69,6 +69,27 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+function linkifyLegal(text) {
+  return escapeHtml(text)
+    .replace(
+      /homebucha\.phuket@gmail\.com/g,
+      '<a href="mailto:homebucha.phuket@gmail.com">homebucha.phuket@gmail.com</a>'
+    )
+    .replace(/088-392-2276/g, '<a href="tel:+66883922276">088-392-2276</a>')
+    .replace(
+      /https:\/\/lin\.ee\/Ny1SDnQ/g,
+      '<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">lin.ee/Ny1SDnQ</a>'
+    )
+    .replace(
+      /@homebucha\.phuket/g,
+      '<a href="https://www.instagram.com/homebucha.phuket/" target="_blank" rel="noopener noreferrer">@homebucha.phuket</a>'
+    )
+    .replace(
+      /\bLINE\b/g,
+      '<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">LINE</a>'
+    );
+}
+
 function loadHomeData() {
   const src = read("script.js");
   const start = src.indexOf("const copy =");
@@ -371,7 +392,7 @@ function prerenderLegalSections(html, lang, page) {
       (section) => `
       <section class="legal-block">
         <h2>${escapeHtml(section.h)}</h2>
-        <p>${escapeHtml(section.p)}</p>
+        <p>${section.html ? linkifyLegal(section.p) : escapeHtml(section.p)}</p>
       </section>`
     )
     .join("");
