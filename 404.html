@@ -3,16 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google Tag Manager -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-TW5V228Q');</script>
+  <script src="/gtm-load.js" defer></script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found | Home Bucha</title>
@@ -22,9 +13,9 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/images/favicon-32.webp" type="image/webp" sizes="32x32" />
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/v9-_Xms-HUzqDCFdgfMm4S9DQ.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/v23-wXKrE3kTposypRyd51jcAA.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/styles.css" as="style" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body class="legal-page not-found-page">
@@ -38,7 +29,7 @@
     <div class="legal-header-inner">
       <a class="brand" id="not-found-brand" href="/" aria-label="Home Bucha">
         <span class="brand-mark">
-          <img src="/images/logo.webp" alt="Home Bucha logo" id="not-found-logo" width="120" height="135" />
+          <img src="/images/logo-120.webp" alt="Home Bucha logo" id="not-found-logo" width="120" height="135" />
         </span>
       </a>
       <nav class="legal-nav" id="not-found-nav" aria-label="Legal">
@@ -129,6 +120,5 @@
       else link.removeAttribute("aria-current");
     });
   </script>
-  <script src="/cookies.js"></script>
 </body>
 </html>

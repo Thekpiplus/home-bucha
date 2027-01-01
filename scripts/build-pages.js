@@ -9,6 +9,8 @@ const {
   write,
   escapeHtml,
   linkifyLegal,
+  replaceFontPreloads,
+  replaceStylesheet,
   pagePath,
   redirectPage,
 } = require("./lib");
@@ -329,7 +331,7 @@ function prerenderLegalSections(html, lang, page) {
       (section) => `
       <section class="legal-block">
         <h2>${escapeHtml(section.h)}</h2>
-        <p>${section.html ? linkifyLegal(section.p) : escapeHtml(section.p)}</p>
+        <p>${section.html ? linkifyLegal(section.p, lang) : escapeHtml(section.p)}</p>
       </section>`
     )
     .join("");
@@ -443,6 +445,8 @@ function localizeHome(html, lang) {
   out = prerenderHow(out, lang);
   out = prerenderFlavours(out, lang);
   out = prerenderFaqs(out, lang);
+  out = replaceFontPreloads(out, lang);
+  out = replaceStylesheet(out, lang);
   out = localizeImageAlts(setLangSwitch(out, lang, "home"), lang);
   return out;
 }
@@ -514,6 +518,8 @@ function localizeLegal(html, lang, page) {
 
   out = prerenderLegalSections(out, lang, page);
   out = applyI18n(out, legalData.legalCopy[lang]);
+  out = replaceFontPreloads(out, lang);
+  out = replaceStylesheet(out, lang);
   out = localizeImageAlts(setLangSwitch(out, lang, page), lang);
   return out;
 }

@@ -133,11 +133,11 @@
         },
         {
           "h": "5. Third-party services",
-          "p": "This site may load Google Tag Manager, Google Fonts, Google Maps, and YouTube embeds. Those providers may collect technical data under their own policies. Instagram, LINE, and email providers also have their own privacy terms when you contact me there."
+          "p": "This site may load Google Tag Manager, Google Maps, and YouTube embeds. Those providers may collect technical data under their own policies. Instagram, LINE, and email providers also have their own privacy terms when you contact me there."
         },
         {
           "h": "6. Cookies & tracking",
-          "p": "This site uses Google Tag Manager for visit statistics. Your browser may also keep a language choice and a note that you closed the cookie banner. Google Fonts, Maps, and YouTube may set their own cookies under their policies. You can close the banner anytime, or clear site data in your browser settings."
+          "p": "This site uses Google Tag Manager for visit statistics. Your browser may also keep a language choice and a note that you closed the cookie banner. Maps and YouTube may set their own cookies under their policies. You can close the banner anytime, or clear site data in your browser settings."
         },
         {
           "h": "7. Your requests",
@@ -173,11 +173,11 @@
         },
         {
           "h": "5. บริการบุคคลที่สาม",
-          "p": "เว็บอาจโหลด Google Tag Manager, Google Fonts, Google Maps และ YouTube ผู้ให้บริการเหล่านี้อาจเก็บข้อมูลเทคนิคตามนโยบายของตน Instagram LINE และอีเมลก็มีนโยบายของตัวเองเมื่อคุณติดต่อผ่านช่องทางนั้น"
+          "p": "เว็บอาจโหลด Google Tag Manager, Google Maps และ YouTube ผู้ให้บริการเหล่านี้อาจเก็บข้อมูลเทคนิคตามนโยบายของตน Instagram LINE และอีเมลก็มีนโยบายของตัวเองเมื่อคุณติดต่อผ่านช่องทางนั้น"
         },
         {
           "h": "6. คุกกี้และการติดตาม",
-          "p": "เว็บนี้ใช้ Google Tag Manager เพื่อดูสถิติการเข้าชม เบราว์เซอร์อาจจำภาษาที่เลือก และจำว่าคุณปิดแถบคุกกี้แล้ว Google Fonts, Maps และ YouTube อาจตั้งคุกกี้ตามนโยบายของตน ปิดแถบได้ทุกเมื่อ หรือล้างข้อมูลเว็บในการตั้งค่าเบราว์เซอร์"
+          "p": "เว็บนี้ใช้ Google Tag Manager เพื่อดูสถิติการเข้าชม เบราว์เซอร์อาจจำภาษาที่เลือก และจำว่าคุณปิดแถบคุกกี้แล้ว Maps และ YouTube อาจตั้งคุกกี้ตามนโยบายของตน ปิดแถบได้ทุกเมื่อ หรือล้างข้อมูลเว็บในการตั้งค่าเบราว์เซอร์"
         },
         {
           "h": "7. การขอข้อมูล",

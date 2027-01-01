@@ -56,7 +56,7 @@
 
     const lang = pageLang();
     const strings = copy[lang];
-    const banner = document.createElement("aside");
+    const banner = document.createElement("div");
     banner.className = "cookie-banner";
     banner.setAttribute("role", "dialog");
     banner.setAttribute("aria-modal", "false");
@@ -106,9 +106,5 @@
     document.body.classList.add("cookie-banner-open");
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", showBanner);
-  } else {
-    showBanner();
-  }
+  showBanner();
 })();

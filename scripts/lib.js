@@ -24,24 +24,67 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-function linkifyLegal(text) {
+const FONT_PRELOADS = {
+  en: [
+    "/fonts/v9-_Xms-HUzqDCFdgfMm4S9DQ.woff2",
+    "/fonts/v23-wXKrE3kTposypRyd51jcAA.woff2",
+  ],
+  th: [
+    "/fonts/v13-LDI1apSCOBt_aeQQ7ftydoa8SsLLq7s.woff2",
+    "/fonts/v18-ea8ZadcqV_zkHY-XBcOt9lZE.woff2",
+  ],
+};
+
+function fontPreloadHtml(lang) {
+  return (FONT_PRELOADS[lang] || FONT_PRELOADS.en)
+    .map(
+      (href) =>
+        `  <link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`
+    )
+    .join("\n");
+}
+
+function replaceFontPreloads(html, lang) {
+  return html.replace(
+    /(?:\s*<link rel="preload" href="\/fonts\/[^"]+" as="font" type="font\/woff2" crossorigin \/>)+/,
+    `\n${fontPreloadHtml(lang)}`
+  );
+}
+
+function stylesheetHref(lang) {
+  return lang === "th" ? "/styles-th.css" : "/styles.css";
+}
+
+function replaceStylesheet(html, lang) {
+  const href = stylesheetHref(lang);
+  return html
+    .replaceAll('href="/styles.css"', `href="${href}"`)
+    .replaceAll('href="/styles-th.css"', `href="${href}"`);
+}
+
+function lineLinkLabel(lang) {
+  return lang === "th" ? "ทัก Home Bucha ทาง LINE" : "Message Home Bucha on LINE";
+}
+
+function linkifyLegal(text, lang = "en") {
   return escapeHtml(text)
     .replace(
       /homebucha\.phuket@gmail\.com/g,
       `<a href="mailto:${site.email}">${site.email}</a>`
     )
     .replace(new RegExp(site.phoneDisplay, "g"), `<a href="tel:${site.phone}">${site.phoneDisplay}</a>`)
+    .replace(new RegExp(site.line.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "%%LINE_URL%%")
     .replace(
-      new RegExp(site.line.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"),
-      `<a href="${site.line}" target="_blank" rel="noopener noreferrer">lin.ee/Ny1SDnQ</a>`
+      /\bLINE\b/g,
+      `<a href="${site.line}" target="_blank" rel="noopener noreferrer">LINE</a>`
+    )
+    .replace(
+      /%%LINE_URL%%/g,
+      `<a href="${site.line}" target="_blank" rel="noopener noreferrer">${lineLinkLabel(lang)}</a>`
     )
     .replace(
       new RegExp(site.instagramHandle, "g"),
       `<a href="${site.instagram}" target="_blank" rel="noopener noreferrer">${site.instagramHandle}</a>`
-    )
-    .replace(
-      /\bLINE\b/g,
-      `<a href="${site.line}" target="_blank" rel="noopener noreferrer">LINE</a>`
     );
 }
 
@@ -84,6 +127,11 @@ module.exports = {
   read,
   write,
   escapeHtml,
+  fontPreloadHtml,
+  replaceFontPreloads,
+  stylesheetHref,
+  replaceStylesheet,
+  lineLinkLabel,
   linkifyLegal,
   pagePath,
   mdPath,

@@ -3,16 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google Tag Manager -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-TW5V228Q');</script>
+  <script src="/gtm-load.js" defer></script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kombucha in Phuket | Home Bucha</title>
@@ -58,9 +49,10 @@
   <link rel="describedby" href="/llms.txt" />
   <link rel="alternate" type="text/markdown" title="Markdown" href="/index.md" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&family=Caveat:wght@600&family=Figtree:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/stall-serving.webp" imagesrcset="/images/stall-serving-480.webp 480w, /images/stall-serving.webp 768w" imagesizes="100vw" />
+  <link rel="preload" href="/fonts/v9-_Xms-HUzqDCFdgfMm4S9DQ.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/v23-wXKrE3kTposypRyd51jcAA.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/styles.css" as="style" />
   <link rel="stylesheet" href="/styles.css" />
   <noscript>
     <style>
@@ -268,7 +260,7 @@
   }
   </script>
 </head>
-<body>
+<body data-webmcp>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TW5V228Q"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -279,7 +271,7 @@
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="Home Bucha — Craft Brewed Phuket">
         <span class="brand-mark">
-          <img src="/images/logo.webp" alt="Home Bucha logo" data-i18n-alt="alt.logo" width="160" height="180" decoding="async" />
+          <img src="/images/logo-120.webp" srcset="/images/logo-120.webp 120w, /images/logo.webp 160w" sizes="58px" alt="Home Bucha logo" data-i18n-alt="alt.logo" width="160" height="180" decoding="sync" fetchpriority="low" />
         </span>
       </a>
 
@@ -321,7 +313,7 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-media">
-        <img src="/images/stall-serving.webp" alt="Pouring Home Bucha craft kombucha at the Sunday Market stall in Phuket Old Town" data-i18n-alt="alt.hero" class="hero-photo" width="768" height="1024" decoding="async" fetchpriority="high" />
+        <img src="/images/stall-serving.webp" srcset="/images/stall-serving-480.webp 480w, /images/stall-serving.webp 768w" sizes="100vw" alt="Pouring Home Bucha craft kombucha at the Sunday Market stall in Phuket Old Town" data-i18n-alt="alt.hero" class="hero-photo" width="768" height="1024" decoding="async" fetchpriority="high" />
         <div class="hero-wash"></div>
       </div>
       <div class="hero-content">
@@ -346,7 +338,7 @@
           <p><a href="/about/" data-i18n="about.more">More about Home Bucha</a></p>
         </div>
         <figure class="about-visual reveal">
-          <img src="/images/stall-serving.webp" alt="Pouring Home Bucha craft kombucha at Sunday Market in Phuket Old Town" data-i18n-alt="alt.about" width="768" height="1024" loading="lazy" decoding="async" />
+          <img src="/images/stall-serving-480.webp" srcset="/images/stall-serving-480.webp 480w, /images/stall-serving-720.webp 720w, /images/stall-serving.webp 768w" sizes="(min-width: 900px) 42vw, 100vw" alt="Pouring Home Bucha craft kombucha at Sunday Market in Phuket Old Town" data-i18n-alt="alt.about" width="768" height="1024" loading="lazy" decoding="async" />
         </figure>
       </div>
     </section>
@@ -404,7 +396,7 @@
       </div>
 
       <figure class="flavour-art reveal">
-        <img src="/images/flavours-labels.webp" alt="Home Bucha flavour label collection" data-i18n-alt="alt.flavours" width="1024" height="1536" loading="lazy" decoding="async" />
+        <img src="/images/flavours-labels-480.webp" srcset="/images/flavours-labels-480.webp 480w, /images/flavours-labels-720.webp 720w, /images/flavours-labels.webp 1024w" sizes="(min-width: 900px) 420px, 92vw" alt="Home Bucha flavour label collection" data-i18n-alt="alt.flavours" width="1024" height="1536" loading="lazy" decoding="async" />
       </figure>
 
       <div class="flavour-groups" id="flavour-groups">
@@ -466,13 +458,13 @@
 
       <div class="find-gallery reveal">
         <figure class="find-shot find-shot-main">
-          <img src="/images/stall-front.webp" alt="Home Bucha craft kombucha stall with bottles on ice and brand signage" data-i18n-alt="alt.stallFront" width="1024" height="768" loading="lazy" decoding="async" />
+          <img src="/images/stall-front-480.webp" srcset="/images/stall-front-480.webp 480w, /images/stall-front-720.webp 720w, /images/stall-front.webp 1024w" sizes="(min-width: 900px) 50vw, 100vw" alt="Home Bucha craft kombucha stall with bottles on ice and brand signage" data-i18n-alt="alt.stallFront" width="1024" height="768" loading="lazy" decoding="async" />
         </figure>
         <figure class="find-shot">
-          <img src="/images/stall-serving.webp" alt="Serving Home Bucha at the market stall near On On Hotel" data-i18n-alt="alt.stallServing" width="768" height="1024" loading="lazy" decoding="async" />
+          <img src="/images/stall-serving-480.webp" srcset="/images/stall-serving-480.webp 480w, /images/stall-serving-720.webp 720w, /images/stall-serving.webp 768w" sizes="(min-width: 900px) 25vw, 50vw" alt="Serving Home Bucha at the market stall near On On Hotel" data-i18n-alt="alt.stallServing" width="768" height="1024" loading="lazy" decoding="async" />
         </figure>
         <figure class="find-shot">
-          <img src="/images/market-street.webp" alt="Sunday Market street in Phuket Old Town near the Home Bucha stall" data-i18n-alt="alt.market" width="1024" height="768" loading="lazy" decoding="async" />
+          <img src="/images/market-street-480.webp" srcset="/images/market-street-480.webp 480w, /images/market-street-720.webp 720w, /images/market-street.webp 1024w" sizes="(min-width: 900px) 25vw, 50vw" alt="Sunday Market street in Phuket Old Town near the Home Bucha stall" data-i18n-alt="alt.market" width="1024" height="768" loading="lazy" decoding="async" />
         </figure>
       </div>
 
@@ -548,7 +540,7 @@
 
     <section class="story-band" aria-hidden="false">
       <div class="story-band-inner reveal">
-        <img src="/images/bottles-hero.webp" alt="Home Bucha bottles with craft labels" data-i18n-alt="alt.bottles" width="1086" height="1448" loading="lazy" decoding="async" />
+        <img src="/images/bottles-hero-480.webp" srcset="/images/bottles-hero-480.webp 480w, /images/bottles-hero-720.webp 720w, /images/bottles-hero.webp 1086w" sizes="(min-width: 900px) 42vw, 100vw" alt="Home Bucha bottles with craft labels" data-i18n-alt="alt.bottles" width="1086" height="1448" loading="lazy" decoding="async" />
         <div class="story-band-copy">
           <p class="script-line" data-i18n="band.script">Good tea, good gut, good day</p>
           <p data-i18n="band.line">Naturally sparkling. Brewed in Phuket.</p>
@@ -639,7 +631,7 @@
             </li>
             <li>
               <span>LINE</span>
-              <a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">lin.ee/Ny1SDnQ</a>
+              <a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer" data-i18n="contact.lineLink">Message on LINE</a>
             </li>
             <li>
               <span>Instagram</span>
@@ -668,7 +660,7 @@
         <div class="footer-brand">
           <a class="footer-logo-link" href="#top" aria-label="Home Bucha — Craft Brewed Phuket">
             <span class="footer-logo-wrap">
-              <img class="footer-logo" src="/images/logo.webp" alt="Home Bucha logo" data-i18n-alt="alt.logo" width="180" height="200" loading="lazy" decoding="async" />
+              <img class="footer-logo" src="/images/logo-120.webp" srcset="/images/logo-120.webp 120w, /images/logo.webp 160w" sizes="90px" alt="Home Bucha logo" data-i18n-alt="alt.logo" width="180" height="200" loading="lazy" decoding="async" />
             </span>
           </a>
           <p class="footer-tagline" data-i18n="footer.tagline">Naturally sparkling. Brewed in Phuket.</p>
@@ -733,10 +725,9 @@
     <span class="float-cta-short" data-i18n="nav.orderShort">Order</span>
   </a>
 
-  <script src="/seo-config.js"></script>
-  <script src="/content.js"></script>
-  <script src="/script.js"></script>
-  <script src="/webmcp.js"></script>
-  <script src="/cookies.js"></script>
+  <script src="/seo-config.js" defer></script>
+  <script src="/content.js" defer></script>
+  <script src="/script.js" defer></script>
+  <script src="/webmcp.js" defer></script>
 </body>
 </html>

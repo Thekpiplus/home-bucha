@@ -548,6 +548,9 @@ setupReveal();
 setupEnquiryForm();
 if (redirectEnglishAlias()) {
   /* old /en/ URLs move to the English paths */
+} else if (document.documentElement.lang === currentLang) {
+  syncLangButtons(currentLang);
+  localStorage.setItem("hb-lang", currentLang);
 } else {
   applyCopy(currentLang);
   localStorage.setItem("hb-lang", currentLang);

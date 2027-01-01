@@ -21,22 +21,24 @@ function linkifyLegal(text) {
   const line = site.line || "https://lin.ee/Ny1SDnQ";
   const instagram = site.instagram || "https://www.instagram.com/homebucha.phuket/";
   const instagramHandle = site.instagramHandle || "@homebucha.phuket";
-  const lineLabel = line.replace(/^https?:\/\//, "");
+  const lineLabel =
+    currentLang === "th" ? "ทัก Home Bucha ทาง LINE" : "Message Home Bucha on LINE";
 
   return escapeHtml(text)
     .replace(new RegExp(escapeRegExp(email), "g"), `<a href="mailto:${email}">${email}</a>`)
     .replace(new RegExp(escapeRegExp(phoneDisplay), "g"), `<a href="tel:${phone}">${phoneDisplay}</a>`)
+    .replace(new RegExp(escapeRegExp(line), "g"), "%%LINE_URL%%")
     .replace(
-      new RegExp(escapeRegExp(line), "g"),
+      /\bLINE\b/g,
+      `<a href="${line}" target="_blank" rel="noopener noreferrer">LINE</a>`
+    )
+    .replace(
+      /%%LINE_URL%%/g,
       `<a href="${line}" target="_blank" rel="noopener noreferrer">${lineLabel}</a>`
     )
     .replace(
       new RegExp(escapeRegExp(instagramHandle), "g"),
       `<a href="${instagram}" target="_blank" rel="noopener noreferrer">${instagramHandle}</a>`
-    )
-    .replace(
-      /\bLINE\b/g,
-      `<a href="${line}" target="_blank" rel="noopener noreferrer">LINE</a>`
     );
 }
 
@@ -140,6 +142,16 @@ function setAttr(selector, attr, value) {
 
 function renderLegalPage(pageCopy) {
   if (redirectEnglishAlias()) return;
+  const prerendered = document.getElementById("legal-sections");
+  if (
+    prerendered &&
+    prerendered.children.length &&
+    document.documentElement.lang === currentLang
+  ) {
+    applyLegalShell(currentLang);
+    localStorage.setItem("hb-lang", currentLang);
+    return;
+  }
   const content = pageCopy[currentLang];
   const page = pageCopy === privacyCopy ? "privacy" : "terms";
   const origin = siteOrigin();

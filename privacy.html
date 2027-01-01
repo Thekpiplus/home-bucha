@@ -3,16 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google Tag Manager -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-TW5V228Q');</script>
+  <script src="/gtm-load.js" defer></script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy | Home Bucha Phuket</title>
@@ -42,9 +33,9 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/images/favicon-32.webp" type="image/webp" sizes="32x32" />
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/v9-_Xms-HUzqDCFdgfMm4S9DQ.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/v23-wXKrE3kTposypRyd51jcAA.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/styles.css" as="style" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json" id="legal-schema">
   {
@@ -72,7 +63,7 @@
     <div class="legal-header-inner">
       <a class="brand" href="/" aria-label="Home Bucha">
         <span class="brand-mark">
-          <img src="/images/logo.webp" alt="Home Bucha logo" data-i18n-alt="alt.logo" width="120" height="135" />
+          <img src="/images/logo-120.webp" alt="Home Bucha logo" data-i18n-alt="alt.logo" width="120" height="135" />
         </span>
       </a>
       <nav class="legal-nav" aria-label="Legal" data-i18n-aria="a11y.legal">
@@ -109,11 +100,11 @@
       </section>
       <section class="legal-block">
         <h2>5. Third-party services</h2>
-        <p>This site may load Google Tag Manager, Google Fonts, Google Maps, and YouTube embeds. Those providers may collect technical data under their own policies. Instagram, LINE, and email providers also have their own privacy terms when you contact me there.</p>
+        <p>This site may load Google Tag Manager, Google Maps, and YouTube embeds. Those providers may collect technical data under their own policies. Instagram, LINE, and email providers also have their own privacy terms when you contact me there.</p>
       </section>
       <section class="legal-block">
         <h2>6. Cookies &amp; tracking</h2>
-        <p>This site uses Google Tag Manager for visit statistics. Your browser may also keep a language choice and a note that you closed the cookie banner. Google Fonts, Maps, and YouTube may set their own cookies under their policies. You can close the banner anytime, or clear site data in your browser settings.</p>
+        <p>This site uses Google Tag Manager for visit statistics. Your browser may also keep a language choice and a note that you closed the cookie banner. Maps and YouTube may set their own cookies under their policies. You can close the banner anytime, or clear site data in your browser settings.</p>
       </section>
       <section class="legal-block">
         <h2>7. Your requests</h2>
@@ -134,14 +125,15 @@
     <p>© <span id="year"></span> Home Bucha</p>
   </footer>
 
-  <script src="/seo-config.js"></script>
-  <script src="/legal-content.js"></script>
-  <script src="/legal.js"></script>
-  <script src="/cookies.js"></script>
   <script>
-    document.getElementById("year").textContent = String(new Date().getFullYear());
-    window.HB_LEGAL.setupLegalLang();
-    window.HB_LEGAL.renderLegalPage(window.HB_LEGAL.privacyCopy);
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+      document.querySelectorAll(".lang-btn").forEach((link) => {
+        link.addEventListener("click", () => {
+          localStorage.setItem("hb-lang", link.dataset.lang === "th" ? "th" : "en");
+        });
+      });
+    });
   </script>
 </body>
 </html>

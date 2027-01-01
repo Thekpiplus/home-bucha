@@ -3,6 +3,9 @@ const {
   origin,
   write,
   escapeHtml,
+  fontPreloadHtml,
+  stylesheetHref,
+  lineLinkLabel,
   pagePath,
   mdPath,
   redirectPage,
@@ -180,26 +183,24 @@ function linkify(text, lang) {
     )
     .replace(/\+66883922276/g, '<a href="tel:+66883922276">+66883922276</a>')
     .replace(/088-392-2276/g, '<a href="tel:+66883922276">088-392-2276</a>')
+    .replace(/https:\/\/lin\.ee\/Ny1SDnQ/g, "%%LINE_URL%%")
+    .replace(/https:\/\/www\.instagram\.com\/homebucha\.phuket\//g, "@homebucha.phuket")
     .replace(
-      /https:\/\/lin\.ee\/Ny1SDnQ/g,
-      '<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">https://lin.ee/Ny1SDnQ</a>'
-    )
-    .replace(
-      /https:\/\/www\.instagram\.com\/homebucha\.phuket\//g,
-      '<a href="https://www.instagram.com/homebucha.phuket/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/homebucha.phuket/</a>'
+      /%%LINE_URL%%/g,
+      `<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">${lineLinkLabel(lang)}</a>`
     )
     .replace(
       /@homebucha\.phuket/g,
       '<a href="https://www.instagram.com/homebucha.phuket/" target="_blank" rel="noopener noreferrer">@homebucha.phuket</a>'
     )
-    .replace(/the pricing page/g, `<a href="${pricingHref}">the pricing page</a>`)
-    .replace(/the contact page/g, `<a href="${contactHref}">the contact page</a>`)
-    .replace(/the about page/g, `<a href="${aboutHref}">the about page</a>`)
-    .replace(/หน้าราคา(?!นี้)/g, `<a href="${pricingHref}">หน้าราคา</a>`)
-    .replace(/หน้าติดต่อ/g, `<a href="${contactHref}">หน้าติดต่อ</a>`)
+    .replace(/the pricing page/g, `<a href="${pricingHref}">Home Bucha pricing</a>`)
+    .replace(/the contact page/g, `<a href="${contactHref}">Home Bucha contact details</a>`)
+    .replace(/the about page/g, `<a href="${aboutHref}">how Home Bucha is made</a>`)
+    .replace(/หน้าราคา(?!นี้)/g, `<a href="${pricingHref}">ราคา Home Bucha</a>`)
+    .replace(/หน้าติดต่อ/g, ` <a href="${contactHref}">รายละเอียดการติดต่อ Home Bucha</a>`)
     .replace(
       /หน้าเรื่องของ Home Bucha/g,
-      `<a href="${aboutHref}">หน้าเรื่องของ Home Bucha</a>`
+      ` <a href="${aboutHref}">เรื่องของ Home Bucha</a>`
     );
 }
 
@@ -230,6 +231,7 @@ function infoHtml(lang, page) {
 <html lang="${lang}">
 <head>
   <meta charset="UTF-8" />
+  <script src="/gtm-load.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(copy.title)}</title>
   <meta name="description" content="${escapeHtml(copy.description)}" />
@@ -251,10 +253,9 @@ function infoHtml(lang, page) {
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/images/favicon-32.webp" type="image/webp" sizes="32x32" />
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+${fontPreloadHtml(lang)}
+  <link rel="preload" href="${stylesheetHref(lang)}" as="style" />
+  <link rel="stylesheet" href="${stylesheetHref(lang)}" />
   <script type="application/ld+json">
   ${JSON.stringify(
     page === "pricing"
@@ -306,13 +307,13 @@ function infoHtml(lang, page) {
   )}
   </script>
 </head>
-<body class="legal-page">
+<body class="legal-page" data-webmcp>
   <a class="skip-link" href="#main">${lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}</a>
   <header class="legal-header">
     <div class="legal-header-inner">
       <a class="brand" href="${pagePath(lang, "home")}" aria-label="Home Bucha">
         <span class="brand-mark">
-          <img src="/images/logo.webp" alt="${lang === "th" ? "โลโก้ Home Bucha" : "Home Bucha logo"}" width="120" height="135" />
+          <img src="/images/logo-120.webp" alt="${lang === "th" ? "โลโก้ Home Bucha" : "Home Bucha logo"}" width="120" height="135" />
         </span>
       </a>
       <nav class="legal-nav" aria-label="${lang === "th" ? "หน้าเว็บ" : "Site"}">
@@ -342,10 +343,9 @@ function infoHtml(lang, page) {
     <p>${lang === "th" ? "หมักที่วิชิต ภูเก็ต" : "Brewed in Wichit, Phuket, Thailand"}</p>
     <p>© 2027 Home Bucha</p>
   </footer>
-  <script src="/seo-config.js"></script>
-  <script src="/content.js"></script>
-  <script src="/webmcp.js"></script>
-  <script src="/cookies.js"></script>
+  <script src="/seo-config.js" defer></script>
+  <script src="/content.js" defer></script>
+  <script src="/webmcp.js" defer></script>
 </body>
 </html>
 `;
