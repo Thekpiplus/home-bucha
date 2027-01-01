@@ -7,6 +7,7 @@ const copy = {
     "nav.find": "Find us",
     "nav.videos": "Videos",
     "nav.faq": "FAQ",
+    "nav.pricing": "Pricing",
     "nav.contact": "Contact",
     "nav.order": "Ask About an Order",
     "nav.orderShort": "Order",
@@ -23,6 +24,7 @@ const copy = {
       "Home Bucha is my Phuket kombucha brand with a home-brew spirit — I create and brew every bottle with care. I start with water, tea, sugar and a kombucha culture, keep my tools and bottles clean and sterilised, then ferment for that characteristic tang and fizz. From there, I explore flavours you might recognise from a Thai kitchen, a fruit stall or a cup of herbal tea — then bring them to Sunday Market in Phuket Old Town.",
     "about.maker": "I brew this in Phuket",
     "about.script": "Living Cultures. Lively Days.",
+    "about.more": "More about Home Bucha",
     "how.kicker": "How kombucha is made",
     "how.title": "Tea, time, and a living culture",
     "how.lede":
@@ -55,6 +57,8 @@ const copy = {
     "flavours.lede":
       "New to kombucha? Start with Original for the taste of fermented tea itself. If you like tropical fruit, try Passion Fruit. For something with a distinctly Thai twist, ask about Pandan or Tom Yum Inspired.",
     "flavours.note": "190 ml per bottle · Keep refrigerated",
+    "flavours.pricing": "See pricing",
+    "flavours.priceHint": "Bottle price is confirmed when I reply. Sales are in Thai baht (THB).",
     "flavours.cta": "Check Available Flavours",
     "band.script": "Good tea, good gut, good day",
     "band.line": "Naturally sparkling. Brewed in Phuket.",
@@ -127,6 +131,7 @@ const copy = {
     "nav.find": "มาหาเรา",
     "nav.videos": "คลิป",
     "nav.faq": "ถามบ่อย",
+    "nav.pricing": "ราคา",
     "nav.contact": "ติดต่อ",
     "nav.order": "ทักมาสั่ง",
     "nav.orderShort": "สั่งเลย",
@@ -143,6 +148,7 @@ const copy = {
       "ผมคิดสูตรและหมัก Home Bucha เองที่วิชิต ภูเก็ต เริ่มจากชา น้ำตาล และหัวเชื้อคอมบูชา พอได้รสเปรี้ยวซ่าจากการหมัก ผมก็ลองเติมผลไม้ สมุนไพร และดอกไม้ ให้แต่ละรสมีเอกลักษณ์ของตัวเอง แล้วเอามาขายที่ตลาดวันอาทิตย์เมืองเก่าภูเก็ต",
     "about.maker": "ผมหมักเองที่ภูเก็ต",
     "about.script": "Living Cultures. Lively Days.",
+    "about.more": "อ่านเรื่องของ Home Bucha เพิ่ม",
     "how.kicker": "วิธีหมัก",
     "how.title": "คอมบูชาหมักยังไง?",
     "how.lede":
@@ -175,6 +181,8 @@ const copy = {
     "flavours.lede":
       "อยากรู้ว่าชาหมักรสเป็นยังไง ลองรสดั้งเดิมก่อน ถ้าชอบรสผลไม้เปรี้ยวหอม ลองเสาวรส ส่วนใบเตยกับต้มยำ ทักมาถามได้ว่าวันนี้มีไหม",
     "flavours.note": "ขวดละ 190 มล. · เก็บในตู้เย็น",
+    "flavours.pricing": "ดูราคา",
+    "flavours.priceHint": "ราคายืนยันเมื่อผมตอบกลับ ขายเป็นเงินบาท (THB)",
     "flavours.cta": "ทักมาถามรสที่มีวันนี้",
     "band.script": "ชาหมักซ่าเบา ๆ จากภูเก็ต",
     "band.line": "หมักเองที่วิชิต · พบได้ที่ตลาดวันอาทิตย์",
@@ -363,6 +371,9 @@ function pagePath(lang, page = "home") {
   const prefix = lang === "th" ? "/th" : "";
   if (page === "privacy") return `${prefix}/privacy/`;
   if (page === "terms") return `${prefix}/terms/`;
+  if (page === "about") return `${prefix}/about/`;
+  if (page === "contact") return `${prefix}/contact/`;
+  if (page === "pricing") return `${prefix}/pricing/`;
   return prefix ? `${prefix}/` : "/";
 }
 
@@ -525,6 +536,20 @@ function updateSchema(lang, origin, pageUrl, image) {
             : "kombucha Phuket, sparkling kombucha Phuket, craft kombucha, Sunday Market Phuket Old Town, Home Bucha",
         servesCuisine: "Kombucha",
         priceRange: "$$",
+        makesOffer: {
+          "@type": "Offer",
+          url: `${origin}${lang === "th" ? "/th/pricing/" : "/pricing/"}`,
+          priceCurrency: "THB",
+          availability: "https://schema.org/LimitedAvailability",
+          itemOffered: {
+            "@type": "Product",
+            name: lang === "th" ? "คอมบูชา Home Bucha 190 มล." : "Home Bucha kombucha, 190 ml",
+            description:
+              lang === "th"
+                ? "ขวดคอมบูชาซ่า 190 มล. ราคาเป็นเงินบาท และยืนยันเมื่อผมตอบกลับ"
+                : "190 ml sparkling kombucha bottle. Price is in Thai baht and confirmed when I reply.",
+          },
+        },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: "Sunday",
@@ -654,10 +679,13 @@ function applyCopy(lang, { syncUrl = false } = {}) {
   renderFlavours(lang);
   renderFaqs(lang);
 
-  document.querySelectorAll(".footer-legal a").forEach((link) => {
+  document.querySelectorAll(".footer-legal a, .nav-links a, .about-copy a, .product-note a, .header-order, .nav-drawer-actions a, .find-note a, .flavours .btn, .mobile-order-bar a, .float-cta").forEach((link) => {
     const href = link.getAttribute("href") || "";
     if (href.includes("/terms")) link.setAttribute("href", pagePath(lang, "terms"));
     if (href.includes("/privacy")) link.setAttribute("href", pagePath(lang, "privacy"));
+    if (href.includes("/about")) link.setAttribute("href", pagePath(lang, "about"));
+    if (href.includes("/contact")) link.setAttribute("href", pagePath(lang, "contact"));
+    if (href.includes("/pricing")) link.setAttribute("href", pagePath(lang, "pricing"));
   });
 
   document.querySelectorAll(".lang-btn").forEach((link) => {

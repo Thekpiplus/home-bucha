@@ -1,0 +1,11 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:homebuchaphuket.shop:mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://homebuchaphuket.shop/.well-known/mcp/server-card.json",
+      "displayName": "Home Bucha MCP"
+    }
+  ]
+}

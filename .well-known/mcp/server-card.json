@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "shop.homebuchaphuket/mcp",
+  "version": "1.0.0",
+  "title": "Home Bucha",
+  "description": "Flavours, contact, hours and pricing facts for Home Bucha in Phuket.",
+  "websiteUrl": "https://homebuchaphuket.shop/",
+  "serverInfo": {
+    "name": "shop.homebuchaphuket",
+    "title": "Home Bucha",
+    "version": "1.0.0"
+  },
+  "url": "https://homebuchaphuket.shop/mcp.php",
+  "endpoint": "https://homebuchaphuket.shop/mcp.php",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://homebuchaphuket.shop/mcp.php"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homebuchaphuket.shop/mcp.php",
+      "supportedProtocolVersions": ["2025-03-26", "2025-06-18", "2025-11-25"]
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  }
+}

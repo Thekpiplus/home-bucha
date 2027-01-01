@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
 const { buildPages } = require("./build-pages");
+const { buildAgentPages } = require("./build-agent-pages");
 
 const root = path.join(__dirname, "..");
 const dist = path.join(root, "dist");
@@ -13,6 +14,8 @@ const files = [
   "legal.js",
   "cookies.js",
   "seo-config.js",
+  "webmcp.js",
+  "mcp.php",
   "robots.txt",
   "sitemap.xml",
   "llms.txt",
@@ -22,6 +25,16 @@ const files = [
   "googleae982971d2c000ce.html",
   ".htaccess",
 ];
+
+function copyDir(src, dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const from = path.join(src, entry.name);
+    const to = path.join(dest, entry.name);
+    if (entry.isDirectory()) copyDir(from, to);
+    else fs.copyFileSync(from, to);
+  }
+}
 
 const convert = spawnSync(process.execPath, [path.join(__dirname, "convert-images.js")], {
   cwd: root,
@@ -37,6 +50,10 @@ for (const file of files) {
 }
 
 buildPages();
+buildAgentPages();
+copyDir(path.join(root, ".well-known"), path.join(dist, ".well-known"));
+fs.mkdirSync(path.join(dist, "mcp"), { recursive: true });
+fs.copyFileSync(path.join(root, "mcp.php"), path.join(dist, "mcp", "index.php"));
 
 for (const name of fs.readdirSync(imagesDir)) {
   const src = path.join(imagesDir, name);

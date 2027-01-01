@@ -55,11 +55,18 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+  <link rel="describedby" href="/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="/index.md" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&family=Caveat:wght@600&family=Figtree:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+    </style>
+  </noscript>
 
   <script type="application/ld+json" id="schema-graph">
   {
@@ -117,6 +124,17 @@
         "keywords": "kombucha Phuket, sparkling kombucha Phuket, craft kombucha, Sunday Market Phuket Old Town, Home Bucha",
         "servesCuisine": "Kombucha",
         "priceRange": "$$",
+        "makesOffer": {
+          "@type": "Offer",
+          "url": "https://homebuchaphuket.shop/pricing/",
+          "priceCurrency": "THB",
+          "availability": "https://schema.org/LimitedAvailability",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Home Bucha kombucha, 190 ml",
+            "description": "190 ml sparkling kombucha bottle. Price is in Thai baht and confirmed when I reply."
+          }
+        },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": "Sunday",
@@ -270,15 +288,16 @@
         <div class="nav-links">
           <a href="#top" data-i18n="nav.home">Home</a>
           <a href="#flavours" data-i18n="nav.flavours">Flavours</a>
-          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="/about/" data-i18n="nav.about">About</a>
           <a href="#how" data-i18n="nav.how">How it’s made</a>
           <a href="#find-us" data-i18n="nav.find">Find us</a>
           <a href="#videos" data-i18n="nav.videos">Videos</a>
           <a href="#faq" data-i18n="nav.faq">FAQ</a>
-          <a href="#contact" data-i18n="nav.contact">Contact</a>
+          <a href="/pricing/" data-i18n="nav.pricing">Pricing</a>
+          <a href="/contact/" data-i18n="nav.contact">Contact</a>
         </div>
         <div class="nav-drawer-actions">
-          <a class="btn btn-primary" href="#contact" data-i18n="nav.order">Ask About an Order</a>
+          <a class="btn btn-primary" href="/contact/" data-i18n="nav.order">Ask About an Order</a>
           <div class="lang-switch lang-switch-drawer" role="group" aria-label="Language" data-i18n-aria="a11y.language">
             <a class="lang-btn is-active" data-lang="en" href="/" hreflang="en" aria-current="true">EN</a>
             <a class="lang-btn" data-lang="th" href="/th/" hreflang="th">TH</a>
@@ -291,7 +310,7 @@
           <a class="lang-btn is-active" data-lang="en" href="/" hreflang="en" aria-current="true">EN</a>
           <a class="lang-btn" data-lang="th" href="/th/" hreflang="th">TH</a>
         </div>
-        <a class="btn btn-small btn-primary header-order" href="#contact" data-i18n="nav.order">Ask About an Order</a>
+        <a class="btn btn-small btn-primary header-order" href="/contact/" data-i18n="nav.order">Ask About an Order</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-aria="a11y.menu">
           <span></span><span></span>
         </button>
@@ -324,6 +343,7 @@
           <p data-i18n="about.body">Home Bucha is my Phuket kombucha brand with a home-brew spirit — I create and brew every bottle with care. I start with water, tea, sugar and a kombucha culture, keep my tools and bottles clean and sterilised, then ferment for that characteristic tang and fizz. From there, I explore flavours you might recognise from a Thai kitchen, a fruit stall or a cup of herbal tea — then bring them to Sunday Market in Phuket Old Town.</p>
           <p class="maker-line" data-i18n="about.maker">I brew this in Phuket</p>
           <p class="script-line" data-i18n="about.script">Living Cultures. Lively Days.</p>
+          <p><a href="/about/" data-i18n="about.more">More about Home Bucha</a></p>
         </div>
         <figure class="about-visual reveal">
           <img src="/images/stall-serving.webp" alt="Pouring Home Bucha craft kombucha at Sunday Market in Phuket Old Town" data-i18n-alt="alt.about" width="768" height="1024" loading="lazy" decoding="async" />
@@ -430,9 +450,10 @@
         </div>
       </div>
 
-      <p class="product-note reveal" data-i18n="flavours.note">190 ml per bottle · Keep refrigerated</p>
+      <p class="product-note" data-i18n="flavours.note">190 ml per bottle · Keep refrigerated</p>
+      <p class="product-note"><a href="/pricing/" data-i18n="flavours.pricing">See pricing</a> · <span data-i18n="flavours.priceHint">Bottle price is confirmed when I reply. Sales are in Thai baht (THB).</span></p>
       <div class="centred reveal">
-        <a class="btn btn-primary" href="#contact" data-i18n="flavours.cta">Check Available Flavours</a>
+        <a class="btn btn-primary" href="/contact/" data-i18n="flavours.cta">Check Available Flavours</a>
       </div>
     </section>
 
@@ -471,7 +492,7 @@
 
       <div class="find-note reveal">
         <p data-i18n="find.place">Sunday Night Market Walking Street · Phuket Old Town</p>
-        <a class="btn btn-primary" href="#contact" data-i18n="find.cta">Ask About an Order</a>
+        <a class="btn btn-primary" href="/contact/" data-i18n="find.cta">Ask About an Order</a>
       </div>
     </section>
 
@@ -571,7 +592,7 @@
           <h2 data-i18n="contact.title">Message me directly</h2>
           <p data-i18n="contact.lede">I created Home Bucha. Tell me which flavours you want and how many bottles you’d like — or ask about selling Home Bucha in your cafe or restaurant.</p>
 
-          <form class="enquiry" id="enquiry-form" novalidate>
+          <form class="enquiry" id="enquiry-form" novalidate toolname="prepare_enquiry" tooldescription="Prepare a Home Bucha bottle order or cafe and restaurant wholesale enquiry">
             <p class="enquiry-label" data-i18n="enquiry.about">What do you need?</p>
             <div class="enquiry-type" role="group" aria-label="Enquiry type" data-i18n-aria="a11y.enquiry">
               <label class="enquiry-chip">
@@ -593,6 +614,7 @@
                 required
                 data-i18n-placeholder="enquiry.placeholder"
                 placeholder="e.g. 6 Original, 6 Passion Fruit — Sunday Market pickup"
+                toolparamdescription="Flavours and quantity, or the wholesale request"
               ></textarea>
             </label>
 
@@ -657,12 +679,13 @@
           <p class="footer-heading" data-i18n="footer.explore">Explore</p>
           <ul>
             <li><a href="#flavours" data-i18n="nav.flavours">Flavours</a></li>
-            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="/about/" data-i18n="nav.about">About</a></li>
             <li><a href="#how" data-i18n="nav.how">How it’s made</a></li>
             <li><a href="#find-us" data-i18n="nav.find">Find us</a></li>
             <li><a href="#videos" data-i18n="nav.videos">Videos</a></li>
             <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
-            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pricing/" data-i18n="nav.pricing">Pricing</a></li>
+            <li><a href="/contact/" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </nav>
 
@@ -689,6 +712,9 @@
         <p data-i18n="footer.place">Brewed in Wichit, Phuket, Thailand</p>
         <p data-i18n="footer.recycle">Please recycle your bottle.</p>
         <p class="footer-legal">
+          <a href="/about/" data-i18n="nav.about">About</a>
+          <a href="/contact/" data-i18n="nav.contact">Contact</a>
+          <a href="/pricing/" data-i18n="nav.pricing">Pricing</a>
           <a href="/terms/" data-i18n="footer.terms">Terms & Conditions</a>
           <a href="/privacy/" data-i18n="footer.privacy">Privacy Policy</a>
         </p>
@@ -699,16 +725,17 @@
 
   <div class="mobile-order-bar" aria-label="Quick order" data-i18n-aria="a11y.quickOrder">
     <a class="btn btn-ghost" href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer" data-i18n="contact.lineShort">LINE</a>
-    <a class="btn btn-primary" href="#contact" data-i18n="nav.orderShort">Order</a>
+    <a class="btn btn-primary" href="/contact/" data-i18n="nav.orderShort">Order</a>
   </div>
 
-  <a class="float-cta btn btn-primary" href="#contact">
+  <a class="float-cta btn btn-primary" href="/contact/">
     <span class="float-cta-full" data-i18n="nav.order">Ask About an Order</span>
     <span class="float-cta-short" data-i18n="nav.orderShort">Order</span>
   </a>
 
   <script src="/seo-config.js"></script>
   <script src="/script.js"></script>
+  <script src="/webmcp.js"></script>
   <script src="/cookies.js"></script>
 </body>
 </html>

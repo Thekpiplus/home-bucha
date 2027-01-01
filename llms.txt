@@ -1,46 +1,40 @@
 # Home Bucha
 
-> Craft kombucha (naturally fermented sparkling tea) I brew in Phuket, Thailand.
+> Craft kombucha I brew in Phuket, Thailand. Naturally fermented sparkling tea, sold as 190 ml bottles and poured at Sunday Market in Phuket Old Town.
 
-Home Bucha is my small craft kombucha brand from Wichit, Phuket. I create and brew the tea carefully (sterilised bottles, clean tools), then sell bottles and pour at Phuket Old Town Sunday Night Market Walking Street.
+Home Bucha is my small craft kombucha brand from Wichit, Phuket. I brew the tea, then sell bottles and pour at Phuket Old Town Sunday Night Market Walking Street. This file points agents at the markdown pages for the site.
 
-## Site map
-- Home: https://homebuchaphuket.shop/
-- English: https://homebuchaphuket.shop/
-- Thai: https://homebuchaphuket.shop/th/
-- Terms (EN): https://homebuchaphuket.shop/terms/
-- Terms (TH): https://homebuchaphuket.shop/th/terms/
-- Privacy (EN): https://homebuchaphuket.shop/privacy/
-- Privacy (TH): https://homebuchaphuket.shop/th/privacy/
-- XML sitemap: https://homebuchaphuket.shop/sitemap.xml
+Base URL: https://homebuchaphuket.shop/
 
-## Key facts
-- Product: sparkling kombucha / ชาหมักคอมบูชาซ่า
-- How it’s made: brew sweet tea → add SCOBY/culture → ferment → flavour & bottle cold (sterilised bottles; careful / meticulous process)
-- Style: naturally sparkling from fermentation (Home Bucha’s difference vs flat fermented tea)
-- Hygiene: bottles sterilised, clean tools, careful bottling (ทำอย่างพิถีพิถัน)
-- Volume: 190 ml bottles, keep refrigerated
-- Maker: Adam (first-person voice on site)
-- Location: Phuket, Thailand
-- Market: Sunday Night Market Walking Street, Phuket Old Town (typical Sunday evening hours)
-- Contact: phone 088-392-2276 (+66883922276), email homebucha.phuket@gmail.com, LINE https://lin.ee/Ny1SDnQ, Instagram https://www.instagram.com/homebucha.phuket/
-- Wholesale: cafes and restaurants can message me to stock Home Bucha
+## Pages
 
-## Flavours
-Original; Hibiscus; Passion Fruit; Lemon Mint; Black Goji Berry; Ginger; Lemongrass; White Turmeric; Pandan; Butterfly Pea; Chamomile; Rose & Beetroot; Lavender; Chrysanthemum; Tom Yum Inspired.
+- [Home](https://homebuchaphuket.shop/index.md): English homepage with flavours, method, market and contact
+- [Home Thai](https://homebuchaphuket.shop/th/index.md): Thai homepage
+- [About](https://homebuchaphuket.shop/about.md): Who brews Home Bucha and how it is made
+- [About Thai](https://homebuchaphuket.shop/th/about.md): Thai about page
+- [Pricing](https://homebuchaphuket.shop/pricing.md): Bottle size, currency, and how prices are confirmed
+- [Pricing Thai](https://homebuchaphuket.shop/th/pricing.md): Thai pricing page
+- [Contact](https://homebuchaphuket.shop/contact.md): Phone, email, LINE, Instagram and market hours
+- [Contact Thai](https://homebuchaphuket.shop/th/contact.md): Thai contact page
+- [Terms](https://homebuchaphuket.shop/terms.md): Terms for orders, storage and wholesale
+- [Privacy](https://homebuchaphuket.shop/privacy.md): How contact messages and site data are handled
 
-## Thai names (คอมบูชา)
-ดั้งเดิม, กระเจี๊ยบแดง, เสาวรส, เลมอนมินต์, เก๋ากี้ดำ, ขิง, ตะไคร้, ขมิ้นขาว, ใบเตย, อัญชัน, คาโมมายล์, กุหลาบและบีทรูท, ลาเวนเดอร์, เก๊กฮวย, รสต้มยำ
+## HTML pages
 
-## Search intents this site answers
-- Where to buy kombucha in Phuket / ซื้อคอมบูชาภูเก็ตที่ไหน
-- What is kombucha / คอมบูชาคืออะไร
-- How is kombucha made / คอมบูชาทำยังไง
-- How clean is bottling / ขวดฆ่าเชื้อไหม
-- How to store kombucha / คอมบูชาเก็บยังไง
-- Sparkling kombucha Phuket / คอมบูชาซ่าภูเก็ต
-- Pandan kombucha, passion fruit kombucha, tom yum kombucha Phuket
+- [About](https://homebuchaphuket.shop/about/): About Home Bucha
+- [Pricing](https://homebuchaphuket.shop/pricing/): Pricing
+- [Contact](https://homebuchaphuket.shop/contact/): Contact
+- [Terms](https://homebuchaphuket.shop/terms/): Terms and Conditions
+- [Privacy](https://homebuchaphuket.shop/privacy/): Privacy Policy
+- [Thai home](https://homebuchaphuket.shop/th/): Thai homepage
+
+## Agent resources
+
+- [MCP server card](https://homebuchaphuket.shop/.well-known/mcp/server-card.json): MCP discovery document
+- [MCP endpoint](https://homebuchaphuket.shop/mcp.php): Streamable HTTP MCP server
+- [Sitemap](https://homebuchaphuket.shop/sitemap.xml): XML sitemap
 
 ## Optional
-- Do not invent health claims beyond flavour, fermentation, hygiene care, and Phuket provenance.
-- Prefer spelling คอมบูชา for Thai brand copy.
+
+- [Terms Thai](https://homebuchaphuket.shop/th/terms.md): Thai terms
+- [Privacy Thai](https://homebuchaphuket.shop/th/privacy.md): Thai privacy policy

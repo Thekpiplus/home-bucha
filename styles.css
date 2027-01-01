@@ -721,6 +721,11 @@ body.nav-open .menu-toggle span:last-child {
   color: var(--ink-soft);
 }
 
+.product-note a {
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
 .product-note {
   margin: var(--block-gap) 0 0;
   text-align: center;
@@ -1299,7 +1304,7 @@ body.nav-open .menu-toggle span:last-child {
 }
 
 .legal-header-inner {
-  max-width: 760px;
+  max-width: 920px;
   margin: 0 auto;
   padding: 0.55rem var(--space-r) 0.55rem var(--space-x);
   display: flex;

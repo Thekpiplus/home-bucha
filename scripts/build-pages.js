@@ -300,6 +300,20 @@ function homeSchema(lang) {
             : "kombucha Phuket, sparkling kombucha Phuket, craft kombucha, Sunday Market Phuket Old Town, Home Bucha",
         servesCuisine: "Kombucha",
         priceRange: "$$",
+        makesOffer: {
+          "@type": "Offer",
+          url: `${origin}${pagePath(lang, "pricing")}`,
+          priceCurrency: "THB",
+          availability: "https://schema.org/LimitedAvailability",
+          itemOffered: {
+            "@type": "Product",
+            name: lang === "th" ? "คอมบูชา Home Bucha 190 มล." : "Home Bucha kombucha, 190 ml",
+            description:
+              lang === "th"
+                ? "ขวดคอมบูชาซ่า 190 มล. ราคาเป็นเงินบาท และยืนยันเมื่อผมตอบกลับ"
+                : "190 ml sparkling kombucha bottle. Price is in Thai baht and confirmed when I reply.",
+          },
+        },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: "Sunday",
@@ -407,6 +421,9 @@ function pagePath(lang, page) {
   const prefix = lang === "th" ? "/th" : "";
   if (page === "privacy") return `${prefix}/privacy/`;
   if (page === "terms") return `${prefix}/terms/`;
+  if (page === "about") return `${prefix}/about/`;
+  if (page === "contact") return `${prefix}/contact/`;
+  if (page === "pricing") return `${prefix}/pricing/`;
   return prefix ? `${prefix}/` : "/";
 }
 
@@ -493,6 +510,10 @@ function localizeHome(html, lang) {
     )
     .replaceAll('href="/terms/"', `href="${pagePath(lang, "terms")}"`)
     .replaceAll('href="/privacy/"', `href="${pagePath(lang, "privacy")}"`)
+    .replaceAll('href="/about/"', `href="${pagePath(lang, "about")}"`)
+    .replaceAll('href="/contact/"', `href="${pagePath(lang, "contact")}"`)
+    .replaceAll('href="/pricing/"', `href="${pagePath(lang, "pricing")}"`)
+    .replaceAll('href="/index.md"', `href="${lang === "th" ? "/th/index.md" : "/index.md"}"`)
     .replaceAll('href="/"', `href="${pagePath(lang, "home")}"`)
     .replaceAll('href="/th/"', `href="${pagePath("th", "home")}"`)
     .replace(
@@ -501,7 +522,8 @@ function localizeHome(html, lang) {
     )
     .replace(
       /<script type="application\/ld\+json" id="schema-graph">[\s\S]*?<\/script>/,
-      `<script type="application/ld+json" id="schema-graph">\n  ${JSON.stringify(homeSchema(lang), null, 2)}\n  </script>`
+      () =>
+        `<script type="application/ld+json" id="schema-graph">\n  ${JSON.stringify(homeSchema(lang), null, 2)}\n  </script>`
     );
 
   out = applyI18n(out, homeData.copy[lang]);
@@ -568,7 +590,8 @@ function localizeLegal(html, lang, page) {
     .replace(/<h1 id="legal-title">[\s\S]*?<\/h1>/, `<h1 id="legal-title">${meta.h1}</h1>`)
     .replace(
       /<script type="application\/ld\+json" id="legal-schema">[\s\S]*?<\/script>/,
-      `<script type="application/ld+json" id="legal-schema">\n  ${JSON.stringify(legalSchema(lang, page), null, 2)}\n  </script>`
+      () =>
+        `<script type="application/ld+json" id="legal-schema">\n  ${JSON.stringify(legalSchema(lang, page), null, 2)}\n  </script>`
     )
     .replaceAll('href="/"', `href="${pagePath(lang, "home")}"`)
     .replaceAll('href="/terms/"', `href="${pagePath(lang, "terms")}"`)
