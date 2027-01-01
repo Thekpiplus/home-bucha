@@ -63,7 +63,10 @@ function minifyCss(css) {
 function thaiStylesheet(css) {
   return css
     .replace(/@font-face\s*\{[^}]*font-family:\s*'(?:Baloo 2|Figtree|Caveat)'[^}]*\}/g, "")
-    .replace(/@font-face\s*\{[^}]*font-family:\s*'Bai Jamjuree';[^}]*font-weight:\s*(?:500|600);[^}]*\}/g, "");
+    .replace(/@font-face\s*\{[^}]*font-family:\s*'Bai Jamjuree';[^}]*font-weight:\s*(?:500|600);[^}]*\}/g, "")
+    .replace(/font-display:\s*swap/g, "font-display:optional")
+    .replace(/font-weight:\s*500/g, "font-weight:400")
+    .replace(/font-weight:\s*600/g, "font-weight:700");
 }
 
 async function writeOptimizedImages() {

@@ -471,10 +471,17 @@ function setupReveal() {
         }
       });
     },
-    { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.01, rootMargin: "80px 0px 80px 0px" }
   );
 
-  items.forEach((el) => observer.observe(el));
+  items.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add("is-visible");
+      return;
+    }
+    observer.observe(el);
+  });
 }
 
 function buildEnquiryMessage() {

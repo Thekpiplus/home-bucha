@@ -1596,7 +1596,7 @@ html[lang="th"] .legal-back a {
 .reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
 }
 
 .reveal.is-visible {

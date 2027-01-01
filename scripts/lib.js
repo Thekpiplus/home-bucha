@@ -31,7 +31,11 @@ const FONT_PRELOADS = {
   ],
   th: [
     "/fonts/v13-LDI1apSCOBt_aeQQ7ftydoa8SsLLq7s.woff2",
+    "/fonts/v13-LDI1apSCOBt_aeQQ7ftydoa8XsLL.woff2",
+    "/fonts/v13-LDIqapSCOBt_aeQQ7ftydoa05efegJo0yyg.woff2",
+    "/fonts/v13-LDIqapSCOBt_aeQQ7ftydoa05efelJo0.woff2",
     "/fonts/v18-ea8ZadcqV_zkHY-XBcOt9lZE.woff2",
+    "/fonts/v18-ea8ZadcqV_zkHY-XBdet9g.woff2",
   ],
 };
 
