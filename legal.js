@@ -301,6 +301,21 @@ function renderLegalPage(pageCopy) {
   setAttr('meta[name="twitter:description"]', "content", content.description);
   setAttr('meta[property="og:url"]', "content", pageUrl);
   setAttr('meta[property="og:locale"]', "content", currentLang === "th" ? "th_TH" : "en_TH");
+  setAttr('meta[property="og:locale:alternate"]', "content", currentLang === "th" ? "en_TH" : "th_TH");
+  setAttr(
+    'meta[property="og:image:alt"]',
+    "content",
+    currentLang === "th"
+      ? "แผงคอมบูชาคราฟต์ Home Bucha ที่ตลาดวันอาทิตย์ เมืองเก่าภูเก็ต"
+      : "Home Bucha craft kombucha stall at Phuket Old Town Sunday Market"
+  );
+  setAttr(
+    'meta[name="twitter:image:alt"]',
+    "content",
+    currentLang === "th"
+      ? "แผงคอมบูชาคราฟต์ Home Bucha ที่ตลาดวันอาทิตย์ เมืองเก่าภูเก็ต"
+      : "Home Bucha craft kombucha stall at Phuket Old Town Sunday Market"
+  );
 
   document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
     const code = link.getAttribute("hreflang");

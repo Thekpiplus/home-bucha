@@ -9,13 +9,13 @@ const homeMeta = {
   en: {
     title: "Kombucha in Phuket | Home Bucha",
     description:
-      "I brew craft kombucha in Phuket — Home Bucha. Naturally sparkling tea: Original, Passion Fruit, Pandan and more at Sunday Market Old Town. Call, LINE, Instagram or email.",
+      "I brew sparkling kombucha in Phuket, Thailand. Original, Passion Fruit, Pandan and more at Sunday Market Old Town. Call, LINE or email.",
     h1: "Naturally sparkling kombucha, brewed in Phuket",
   },
   th: {
     title: "คอมบูชาหมักเองที่ภูเก็ต | Home Bucha",
     description:
-      "Home Bucha คอมบูชาหมักเองที่ภูเก็ต ชาหมักรสเปรี้ยวสดชื่น ซ่าเบา ๆ รสดั้งเดิม เสาวรส ใบเตย และอีกหลายรส ที่ตลาดวันอาทิตย์เมืองเก่า ทัก LINE อีเมล หรือโทร 088-392-2276",
+      "Home Bucha คอมบูชาหมักเองที่ภูเก็ต ชาหมักซ่าเบา ๆ รสดั้งเดิม เสาวรส ใบเตย ที่ตลาดวันอาทิตย์เมืองเก่า ทัก LINE หรือโทร 088-392-2276",
     h1: "คอมบูชาหมักเองที่ภูเก็ต",
   },
 };
@@ -443,12 +443,28 @@ function localizeHome(html, lang) {
       `<meta property="og:locale" content="${lang === "th" ? "th_TH" : "en_TH"}" />`
     )
     .replace(
+      /<meta property="og:locale:alternate" content="[^"]*" \/>/,
+      `<meta property="og:locale:alternate" content="${lang === "th" ? "en_TH" : "th_TH"}" />`
+    )
+    .replace(
+      /<meta name="keywords" content="[^"]*" \/>/,
+      `<meta name="keywords" content="${
+        lang === "th"
+          ? "คอมบูชาภูเก็ต, คอมบูชาหมักเอง, ชาหมักคอมบูชา, ตลาดวันอาทิตย์เมืองเก่า, Home Bucha"
+          : "kombucha Phuket, sparkling kombucha Phuket, kombucha in Phuket, Home Bucha, craft kombucha Phuket, Sunday Market Phuket Old Town, pandan kombucha, passion fruit kombucha, tom yum kombucha"
+      }" />`
+    )
+    .replace(
       /<meta name="twitter:title" content="[^"]*" \/>/,
       `<meta name="twitter:title" content="${meta.title}" />`
     )
     .replace(
       /<meta name="twitter:description" content="[^"]*" \/>/,
       `<meta name="twitter:description" content="${meta.description}" />`
+    )
+    .replace(
+      /<meta name="twitter:image:alt" content="[^"]*" \/>/,
+      `<meta name="twitter:image:alt" content="${ogImageAlt[lang]}" />`
     )
     .replace(
       /<h1 id="hero-heading"[^>]*>[\s\S]*?<\/h1>/,
@@ -509,12 +525,24 @@ function localizeLegal(html, lang, page) {
       `<meta property="og:locale" content="${lang === "th" ? "th_TH" : "en_TH"}" />`
     )
     .replace(
+      /<meta property="og:locale:alternate" content="[^"]*" \/>/,
+      `<meta property="og:locale:alternate" content="${lang === "th" ? "en_TH" : "th_TH"}" />`
+    )
+    .replace(
+      /<meta property="og:image:alt" content="[^"]*" \/>/,
+      `<meta property="og:image:alt" content="${ogImageAlt[lang]}" />`
+    )
+    .replace(
       /<meta name="twitter:title" content="[^"]*" \/>/,
       `<meta name="twitter:title" content="${meta.title}" />`
     )
     .replace(
       /<meta name="twitter:description" content="[^"]*" \/>/,
       `<meta name="twitter:description" content="${meta.description}" />`
+    )
+    .replace(
+      /<meta name="twitter:image:alt" content="[^"]*" \/>/,
+      `<meta name="twitter:image:alt" content="${ogImageAlt[lang]}" />`
     )
     .replace(/<h1 id="legal-title">[\s\S]*?<\/h1>/, `<h1 id="legal-title">${meta.h1}</h1>`)
     .replace(

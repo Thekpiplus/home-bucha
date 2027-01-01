@@ -117,7 +117,7 @@ const copy = {
     "a11y.video3": "Recommended kombucha video: tasting notes",
     metaTitle: "Kombucha in Phuket | Home Bucha",
     metaDescription:
-      "I brew craft kombucha in Phuket — Home Bucha. Naturally sparkling tea: Original, Passion Fruit, Pandan and more at Sunday Market Old Town. Call, LINE, Instagram or email.",
+      "I brew sparkling kombucha in Phuket, Thailand. Original, Passion Fruit, Pandan and more at Sunday Market Old Town. Call, LINE or email.",
   },
   th: {
     "nav.home": "หน้าแรก",
@@ -236,7 +236,7 @@ const copy = {
     "a11y.video3": "คลิปแนะนำรสชาติคอมบูชา",
     metaTitle: "คอมบูชาหมักเองที่ภูเก็ต | Home Bucha",
     metaDescription:
-      "Home Bucha คอมบูชาหมักเองที่ภูเก็ต ชาหมักรสเปรี้ยวสดชื่น ซ่าเบา ๆ รสดั้งเดิม เสาวรส ใบเตย และอีกหลายรส ที่ตลาดวันอาทิตย์เมืองเก่า ทัก LINE อีเมล หรือโทร 088-392-2276",
+      "Home Bucha คอมบูชาหมักเองที่ภูเก็ต ชาหมักซ่าเบา ๆ รสดั้งเดิม เสาวรส ใบเตย ที่ตลาดวันอาทิตย์เมืองเก่า ทัก LINE หรือโทร 088-392-2276",
   },
 };
 
@@ -428,9 +428,25 @@ function updateSeo(lang) {
   setMeta('meta[property="og:description"]', "content", strings.metaDescription);
   setMeta('meta[property="og:image"]', "content", image);
   setMeta('meta[property="og:locale"]', "content", lang === "th" ? "th_TH" : "en_TH");
+  setMeta('meta[property="og:locale:alternate"]', "content", lang === "th" ? "en_TH" : "th_TH");
+  setMeta('meta[property="og:image:alt"]', "content", lang === "th" ? "แผงคอมบูชาคราฟต์ Home Bucha ที่ตลาดวันอาทิตย์ เมืองเก่าภูเก็ต" : "Home Bucha craft kombucha stall at Phuket Old Town Sunday Market");
   setMeta('meta[name="twitter:title"]', "content", strings.metaTitle);
   setMeta('meta[name="twitter:description"]', "content", strings.metaDescription);
   setMeta('meta[name="twitter:image"]', "content", image);
+  setMeta(
+    'meta[name="twitter:image:alt"]',
+    "content",
+    lang === "th"
+      ? "แผงคอมบูชาคราฟต์ Home Bucha ที่ตลาดวันอาทิตย์ เมืองเก่าภูเก็ต"
+      : "Home Bucha craft kombucha stall at Phuket Old Town Sunday Market"
+  );
+  setMeta(
+    'meta[name="keywords"]',
+    "content",
+    lang === "th"
+      ? "คอมบูชาภูเก็ต, คอมบูชาหมักเอง, ชาหมักคอมบูชา, ตลาดวันอาทิตย์เมืองเก่า, Home Bucha"
+      : "kombucha Phuket, sparkling kombucha Phuket, kombucha in Phuket, Home Bucha, craft kombucha Phuket, Sunday Market Phuket Old Town, pandan kombucha, passion fruit kombucha, tom yum kombucha"
+  );
 
   document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
     const code = link.getAttribute("hreflang");
