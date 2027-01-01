@@ -6,3 +6,5 @@ Thumbs.db
 .env
 .env.*
 .hostinger/
+images/incoming/*
+!images/incoming/.gitkeep

@@ -179,10 +179,30 @@ const privacyCopy = {
   },
 };
 
+function routeFromPath() {
+  const parts = window.location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+  const lang = parts[0] === "th" || parts[0] === "en" ? parts[0] : null;
+  const page = parts[1] === "privacy" || parts[1] === "terms" ? parts[1] : null;
+  return { lang, page };
+}
+
+function pagePath(lang, page) {
+  if (page === "privacy") return `/${lang}/privacy/`;
+  if (page === "terms") return `/${lang}/terms/`;
+  return `/${lang}/`;
+}
+
 function langFromUrl() {
+  const routed = routeFromPath().lang;
+  if (routed) return routed;
   const param = new URLSearchParams(window.location.search).get("lang");
   if (param === "th" || param === "en") return param;
   return null;
+}
+
+function siteOrigin() {
+  if (/localhost|127\.0\.0\.1/.test(window.location.hostname)) return window.location.origin;
+  return "https://homebuchaphuket.shop";
 }
 
 let currentLang = langFromUrl() || localStorage.getItem("hb-lang") || "en";
@@ -197,12 +217,21 @@ function applyLegalShell(lang) {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle("is-active", active);
-    btn.setAttribute("aria-pressed", String(active));
+    if (active) btn.setAttribute("aria-current", "true");
+    else btn.removeAttribute("aria-current");
   });
+  const page = routeFromPath().page || (document.title.toLowerCase().includes("privacy") || document.title.includes("ส่วนตัว") ? "privacy" : "terms");
   document.querySelectorAll('a[data-lang-link]').forEach((link) => {
-    const url = new URL(link.href, window.location.origin);
-    url.searchParams.set("lang", lang);
-    link.href = url.pathname + url.search;
+    const href = link.getAttribute("href") || "";
+    if (href.includes("privacy")) link.setAttribute("href", pagePath(lang, "privacy"));
+    if (href.includes("terms")) link.setAttribute("href", pagePath(lang, "terms"));
+  });
+  document.querySelectorAll(".legal-nav a[data-i18n='nav.home'], .brand, .legal-back a").forEach((link) => {
+    link.setAttribute("href", pagePath(lang, "home"));
+  });
+  document.querySelectorAll(".lang-btn").forEach((link) => {
+    const nextLang = link.dataset.lang === "th" ? "th" : "en";
+    link.setAttribute("href", pagePath(nextLang, page));
   });
 }
 
@@ -213,9 +242,9 @@ function setAttr(selector, attr, value) {
 
 function renderLegalPage(pageCopy) {
   const content = pageCopy[currentLang];
-  const path = window.location.pathname.split("/").pop() || "terms.html";
-  const origin = "https://homebuchaphuket.shop";
-  const pageUrl = `${origin}/${path}`;
+  const page = pageCopy === privacyCopy ? "privacy" : "terms";
+  const origin = siteOrigin();
+  const pageUrl = `${origin}${pagePath(currentLang, page)}`;
 
   document.title = content.title;
   setAttr('meta[name="description"]', "content", content.description);
@@ -227,9 +256,9 @@ function renderLegalPage(pageCopy) {
 
   document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
     const code = link.getAttribute("hreflang");
-    if (code === "en") link.href = `${origin}/${path}?lang=en`;
-    if (code === "th") link.href = `${origin}/${path}?lang=th`;
-    if (code === "x-default") link.href = `${origin}/${path}`;
+    if (code === "en") link.href = `${origin}${pagePath("en", page)}`;
+    if (code === "th") link.href = `${origin}${pagePath("th", page)}`;
+    if (code === "x-default") link.href = `${origin}${pagePath("en", page)}`;
   });
 
   const h1 = document.getElementById("legal-title");
@@ -266,18 +295,13 @@ function renderLegalPage(pageCopy) {
   }
 
   applyLegalShell(currentLang);
-
-  const url = new URL(window.location.href);
-  url.searchParams.set("lang", currentLang);
-  window.history.replaceState({}, "", url);
+  localStorage.setItem("hb-lang", currentLang);
 }
 
 function setupLegalLang(pageCopy) {
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentLang = btn.dataset.lang;
-      localStorage.setItem("hb-lang", currentLang);
-      renderLegalPage(pageCopy);
+  document.querySelectorAll(".lang-btn").forEach((link) => {
+    link.addEventListener("click", () => {
+      localStorage.setItem("hb-lang", link.dataset.lang === "th" ? "th" : "en");
     });
   });
 }

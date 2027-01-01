@@ -242,6 +242,9 @@ body.nav-open .nav {
 }
 
 .lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 2.35rem;
   min-height: 2rem;
   padding: 0.2rem 0.45rem;
@@ -250,6 +253,7 @@ body.nav-open .nav {
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
+  text-decoration: none;
 }
 
 .lang-btn.is-active {

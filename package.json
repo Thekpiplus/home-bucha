@@ -4,8 +4,10 @@
   "private": true,
   "description": "Home Bucha — static website",
   "scripts": {
-    "dev": "serve -l 3000",
-    "start": "serve -l 3000",
+    "images": "node scripts/convert-images.js",
+    "images:watch": "node scripts/convert-images.js --watch",
+    "dev": "node scripts/pack-static.js && serve dist -l 3000",
+    "start": "npm run dev",
     "pack": "node scripts/pack-static.js"
   },
   "devDependencies": {

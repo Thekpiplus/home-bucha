@@ -317,7 +317,22 @@ function siteOrigin() {
   return (configured || "https://homebuchaphuket.shop").replace(/\/$/, "");
 }
 
+function routeFromPath() {
+  const parts = window.location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+  const lang = parts[0] === "th" || parts[0] === "en" ? parts[0] : null;
+  const page = parts[1] === "privacy" || parts[1] === "terms" ? parts[1] : "home";
+  return { lang, page };
+}
+
+function pagePath(lang, page = "home") {
+  if (page === "privacy") return `/${lang}/privacy/`;
+  if (page === "terms") return `/${lang}/terms/`;
+  return `/${lang}/`;
+}
+
 function langFromUrl() {
+  const routed = routeFromPath().lang;
+  if (routed) return routed;
   const param = new URLSearchParams(window.location.search).get("lang");
   if (param === "th" || param === "en") return param;
   return null;
@@ -334,8 +349,8 @@ function setMeta(selector, attr, value) {
 function updateSeo(lang) {
   const strings = copy[lang];
   const origin = siteOrigin();
-  const pageUrl = `${origin}/`;
-  const image = `${origin}/assets/stall-front.jpg`;
+  const pageUrl = `${origin}${pagePath(lang, "home")}`;
+  const image = `${origin}/images/stall-front.webp`;
 
   document.title = strings.metaTitle;
   setMeta('meta[name="description"]', "content", strings.metaDescription);
@@ -351,9 +366,9 @@ function updateSeo(lang) {
 
   document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
     const code = link.getAttribute("hreflang");
-    if (code === "en") link.href = `${origin}/?lang=en`;
-    if (code === "th") link.href = `${origin}/?lang=th`;
-    if (code === "x-default") link.href = `${origin}/`;
+    if (code === "en") link.href = `${origin}/en/`;
+    if (code === "th") link.href = `${origin}/th/`;
+    if (code === "x-default") link.href = `${origin}/en/`;
   });
 
   updateSchema(lang, origin, pageUrl, image);
@@ -385,7 +400,7 @@ function updateSchema(lang, origin, pageUrl, image) {
         alternateName: ["Home Bucha Phuket", "ชาหมัก Home Bucha"],
         description: copy[lang].metaDescription,
         url: origin + "/",
-        image: [image, `${origin}/assets/logo.png`, `${origin}/assets/stall-serving.jpg`],
+        image: [image, `${origin}/images/logo.webp`, `${origin}/images/stall-serving.webp`],
         telephone: site.phone || "+66883922276",
         email: site.email || "homebucha.phuket@gmail.com",
         founder: {
@@ -498,8 +513,8 @@ function updateSchema(lang, origin, pageUrl, image) {
       },
       {
         "@type": "WebPage",
-        "@id": `${origin}/#webpage`,
-        url: `${origin}/`,
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
         name: copy[lang].metaTitle,
         description: copy[lang].metaDescription,
         isPartOf: { "@id": `${origin}/#website` },
@@ -541,27 +556,23 @@ function applyCopy(lang, { syncUrl = false } = {}) {
   renderFaqs(lang);
 
   document.querySelectorAll(".footer-legal a").forEach((link) => {
-    try {
-      const url = new URL(link.getAttribute("href"), window.location.origin);
-      url.searchParams.set("lang", lang);
-      link.setAttribute("href", url.pathname.split("/").pop() + url.search);
-    } catch (_) {
-      /* keep static href */
-    }
+    const href = link.getAttribute("href") || "";
+    if (href.includes("/terms")) link.setAttribute("href", pagePath(lang, "terms"));
+    if (href.includes("/privacy")) link.setAttribute("href", pagePath(lang, "privacy"));
   });
 
-  if (syncUrl) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", lang);
-    window.history.replaceState({}, "", url);
-  }
+  document.querySelectorAll(".lang-btn").forEach((link) => {
+    const nextLang = link.dataset.lang === "th" ? "th" : "en";
+    link.setAttribute("href", pagePath(nextLang, "home") + window.location.hash);
+  });
 }
 
 function syncLangButtons(lang) {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle("is-active", active);
-    btn.setAttribute("aria-pressed", String(active));
+    if (active) btn.setAttribute("aria-current", "true");
+    else btn.removeAttribute("aria-current");
   });
 }
 
@@ -637,11 +648,9 @@ function renderFaqs(lang) {
 }
 
 function setupLangSwitch() {
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentLang = btn.dataset.lang;
-      localStorage.setItem("hb-lang", currentLang);
-      applyCopy(currentLang, { syncUrl: true });
+  document.querySelectorAll(".lang-btn").forEach((link) => {
+    link.addEventListener("click", () => {
+      localStorage.setItem("hb-lang", link.dataset.lang === "th" ? "th" : "en");
     });
   });
 }
@@ -761,5 +770,10 @@ setupLangSwitch();
 setupNav();
 setupReveal();
 setupEnquiryForm();
-applyCopy(currentLang, { syncUrl: Boolean(langFromUrl()) });
-localStorage.setItem("hb-lang", currentLang);
+if (!routeFromPath().lang && window.location.pathname.replace(/\/+$/, "") === "") {
+  const fallback = currentLang === "th" ? "th" : "en";
+  window.location.replace(pagePath(fallback, "home") + window.location.search + window.location.hash);
+} else {
+  applyCopy(currentLang);
+  localStorage.setItem("hb-lang", currentLang);
+}

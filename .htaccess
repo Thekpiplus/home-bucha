@@ -4,6 +4,24 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.homebuchaphuket\.shop$ [NC]
 RewriteRule ^ https://homebuchaphuket.shop%{REQUEST_URI} [R=301,L]
 
-# Keep source and project files off the public site
-RewriteRule ^(?:Photo|node_modules)(?:/|$) - [F,L]
+# Old language query URLs
+RewriteCond %{QUERY_STRING} (^|&)lang=th(&|$) [NC]
+RewriteRule ^$ /th/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^$ /en/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=th(&|$) [NC]
+RewriteRule ^(?:privacy(?:\.html)?)/?$ /th/privacy/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(?:privacy(?:\.html)?)/?$ /en/privacy/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=th(&|$) [NC]
+RewriteRule ^(?:terms(?:\.html)?)/?$ /th/terms/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(?:terms(?:\.html)?)/?$ /en/terms/? [R=301,L]
+
+# Old page URLs
+RewriteRule ^privacy(?:\.html)?/?$ /en/privacy/ [R=301,L]
+RewriteRule ^terms(?:\.html)?/?$ /en/terms/ [R=301,L]
+
+# Keep source, archive, and project files off the public site
+RewriteRule ^(?:images/(?:incoming|archive)|Photo|assets|node_modules)(?:/|$) - [F,L]
 RewriteRule ^(?:package(?:-lock)?\.json|\.gitignore|\.git) - [F,L]
