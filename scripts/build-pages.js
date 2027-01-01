@@ -56,9 +56,10 @@ function write(rel, contents) {
 }
 
 function pagePath(lang, page) {
-  if (page === "privacy") return `/${lang}/privacy/`;
-  if (page === "terms") return `/${lang}/terms/`;
-  return `/${lang}/`;
+  const prefix = lang === "th" ? "/th" : "";
+  if (page === "privacy") return `${prefix}/privacy/`;
+  if (page === "terms") return `${prefix}/terms/`;
+  return prefix ? `${prefix}/` : "/";
 }
 
 function setLangSwitch(html, lang, page) {
@@ -86,6 +87,18 @@ function localizeHome(html, lang) {
       `<link rel="canonical" id="canonical-link" href="${url}" />`
     )
     .replace(
+      /<link rel="alternate" hreflang="en" href="[^"]*" \/>/,
+      `<link rel="alternate" hreflang="en" href="${origin}${pagePath("en", "home")}" />`
+    )
+    .replace(
+      /<link rel="alternate" hreflang="th" href="[^"]*" \/>/,
+      `<link rel="alternate" hreflang="th" href="${origin}${pagePath("th", "home")}" />`
+    )
+    .replace(
+      /<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/,
+      `<link rel="alternate" hreflang="x-default" href="${origin}${pagePath("en", "home")}" />`
+    )
+    .replace(
       /<meta property="og:url" id="og-url" content="[^"]*" \/>/,
       `<meta property="og:url" id="og-url" content="${url}" />`
     )
@@ -109,9 +122,9 @@ function localizeHome(html, lang) {
       /<meta name="twitter:description" content="[^"]*" \/>/,
       `<meta name="twitter:description" content="${meta.description}" />`
     )
-    .replaceAll('href="/en/terms/"', `href="${pagePath(lang, "terms")}"`)
-    .replaceAll('href="/en/privacy/"', `href="${pagePath(lang, "privacy")}"`)
-    .replaceAll('href="/en/"', `href="${pagePath(lang, "home")}"`)
+    .replaceAll('href="/terms/"', `href="${pagePath(lang, "terms")}"`)
+    .replaceAll('href="/privacy/"', `href="${pagePath(lang, "privacy")}"`)
+    .replaceAll('href="/"', `href="${pagePath(lang, "home")}"`)
     .replaceAll('href="/th/"', `href="${pagePath("th", "home")}"`);
 
   out = setLangSwitch(out, lang, "home");
@@ -152,9 +165,9 @@ function localizeLegal(html, lang, page) {
       `<meta property="og:locale" content="${lang === "th" ? "th_TH" : "en_TH"}" />`
     )
     .replace(/<h1 id="legal-title">[\s\S]*?<\/h1>/, `<h1 id="legal-title">${meta.h1}</h1>`)
-    .replaceAll('href="/en/"', `href="${pagePath(lang, "home")}"`)
-    .replaceAll('href="/en/terms/"', `href="${pagePath(lang, "terms")}"`)
-    .replaceAll('href="/en/privacy/"', `href="${pagePath(lang, "privacy")}"`)
+    .replaceAll('href="/"', `href="${pagePath(lang, "home")}"`)
+    .replaceAll('href="/terms/"', `href="${pagePath(lang, "terms")}"`)
+    .replaceAll('href="/privacy/"', `href="${pagePath(lang, "privacy")}"`)
     .replaceAll('href="/th/terms/"', `href="${pagePath("th", "terms")}"`)
     .replaceAll('href="/th/privacy/"', `href="${pagePath("th", "privacy")}"`);
 
@@ -162,26 +175,19 @@ function localizeLegal(html, lang, page) {
   return out;
 }
 
-function redirectPage(targetEn, targetTh) {
+function redirectPage(target) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="canonical" href="${origin}${targetEn}" />
-  <meta http-equiv="refresh" content="0; url=${targetEn}" />
+  <link rel="canonical" href="${origin}${target}" />
+  <meta http-equiv="refresh" content="0; url=${target}" />
   <title>Home Bucha</title>
-  <script>
-    const params = new URLSearchParams(location.search);
-    const queryLang = params.get("lang");
-    const saved = localStorage.getItem("hb-lang");
-    const lang = queryLang === "th" || queryLang === "en" ? queryLang : saved === "th" ? "th" : "en";
-    const target = lang === "th" ? "${targetTh}" : "${targetEn}";
-    location.replace(target + location.hash);
-  </script>
+  <script>location.replace(${JSON.stringify(target)} + location.hash);</script>
 </head>
 <body>
-  <p><a href="${targetEn}">English</a> · <a href="${targetTh}">ไทย</a></p>
+  <p><a href="${target}">Home Bucha</a></p>
 </body>
 </html>
 `;
@@ -193,15 +199,15 @@ function buildPages() {
   const privacy = read("privacy.html");
   const terms = read("terms.html");
 
-  write("en/index.html", localizeHome(home, "en"));
+  write("index.html", localizeHome(home, "en"));
   write("th/index.html", localizeHome(home, "th"));
-  write("en/privacy/index.html", localizeLegal(privacy, "en", "privacy"));
+  write("privacy/index.html", localizeLegal(privacy, "en", "privacy"));
   write("th/privacy/index.html", localizeLegal(privacy, "th", "privacy"));
-  write("en/terms/index.html", localizeLegal(terms, "en", "terms"));
+  write("terms/index.html", localizeLegal(terms, "en", "terms"));
   write("th/terms/index.html", localizeLegal(terms, "th", "terms"));
-  write("index.html", redirectPage("/en/", "/th/"));
-  write("privacy.html", redirectPage("/en/privacy/", "/th/privacy/"));
-  write("terms.html", redirectPage("/en/terms/", "/th/terms/"));
+  write("en/index.html", redirectPage("/"));
+  write("en/privacy/index.html", redirectPage("/privacy/"));
+  write("en/terms/index.html", redirectPage("/terms/"));
 }
 
 if (require.main === module) buildPages();

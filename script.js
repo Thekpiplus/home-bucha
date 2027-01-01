@@ -317,17 +317,43 @@ function siteOrigin() {
   return (configured || "https://homebuchaphuket.shop").replace(/\/$/, "");
 }
 
-function routeFromPath() {
-  const parts = window.location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
-  const lang = parts[0] === "th" || parts[0] === "en" ? parts[0] : null;
-  const page = parts[1] === "privacy" || parts[1] === "terms" ? parts[1] : "home";
-  return { lang, page };
+function pagePath(lang, page = "home") {
+  const prefix = lang === "th" ? "/th" : "";
+  if (page === "privacy") return `${prefix}/privacy/`;
+  if (page === "terms") return `${prefix}/terms/`;
+  return prefix ? `${prefix}/` : "/";
 }
 
-function pagePath(lang, page = "home") {
-  if (page === "privacy") return `/${lang}/privacy/`;
-  if (page === "terms") return `/${lang}/terms/`;
-  return `/${lang}/`;
+function routeFromPath() {
+  const parts = window.location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+  if (parts[0] === "th") {
+    const page = parts[1] === "privacy" || parts[1] === "terms" ? parts[1] : "home";
+    return { lang: "th", page };
+  }
+  if (parts[0] === "en") {
+    const page = parts[1] === "privacy" || parts[1] === "terms" ? parts[1] : "home";
+    return { lang: "en", page };
+  }
+  if (parts.length === 0) return { lang: "en", page: "home" };
+  if (parts[0] === "privacy" || parts[0] === "terms") return { lang: "en", page: parts[0] };
+  return { lang: null, page: "home" };
+}
+
+function redirectEnglishAlias() {
+  const path = window.location.pathname;
+  if (path === "/en" || path === "/en/") {
+    window.location.replace("/" + window.location.hash);
+    return true;
+  }
+  if (path === "/en/privacy" || path === "/en/privacy/") {
+    window.location.replace("/privacy/" + window.location.hash);
+    return true;
+  }
+  if (path === "/en/terms" || path === "/en/terms/") {
+    window.location.replace("/terms/" + window.location.hash);
+    return true;
+  }
+  return false;
 }
 
 function langFromUrl() {
@@ -366,9 +392,9 @@ function updateSeo(lang) {
 
   document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
     const code = link.getAttribute("hreflang");
-    if (code === "en") link.href = `${origin}/en/`;
+    if (code === "en") link.href = `${origin}/`;
     if (code === "th") link.href = `${origin}/th/`;
-    if (code === "x-default") link.href = `${origin}/en/`;
+    if (code === "x-default") link.href = `${origin}/`;
   });
 
   updateSchema(lang, origin, pageUrl, image);
@@ -770,9 +796,8 @@ setupLangSwitch();
 setupNav();
 setupReveal();
 setupEnquiryForm();
-if (!routeFromPath().lang && window.location.pathname.replace(/\/+$/, "") === "") {
-  const fallback = currentLang === "th" ? "th" : "en";
-  window.location.replace(pagePath(fallback, "home") + window.location.search + window.location.hash);
+if (redirectEnglishAlias()) {
+  /* old /en/ URLs move to the English paths */
 } else {
   applyCopy(currentLang);
   localStorage.setItem("hb-lang", currentLang);

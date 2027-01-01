@@ -1,26 +1,35 @@
 RewriteEngine On
+ErrorDocument 404 /404.html
+
+# Browsers still request /favicon.ico
+RewriteRule ^favicon\.ico$ /images/favicon-32.webp [L]
 
 # Prefer the apex domain
 RewriteCond %{HTTP_HOST} ^www\.homebuchaphuket\.shop$ [NC]
 RewriteRule ^ https://homebuchaphuket.shop%{REQUEST_URI} [R=301,L]
 
+# Old /en/ language URLs
+RewriteRule ^en/?$ / [R=301,L]
+RewriteRule ^en/privacy/?$ /privacy/ [R=301,L]
+RewriteRule ^en/terms/?$ /terms/ [R=301,L]
+
 # Old language query URLs
 RewriteCond %{QUERY_STRING} (^|&)lang=th(&|$) [NC]
 RewriteRule ^$ /th/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
-RewriteRule ^$ /en/? [R=301,L]
+RewriteRule ^$ /? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)lang=th(&|$) [NC]
 RewriteRule ^(?:privacy(?:\.html)?)/?$ /th/privacy/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
-RewriteRule ^(?:privacy(?:\.html)?)/?$ /en/privacy/? [R=301,L]
+RewriteRule ^(?:privacy(?:\.html)?)/?$ /privacy/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)lang=th(&|$) [NC]
 RewriteRule ^(?:terms(?:\.html)?)/?$ /th/terms/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
-RewriteRule ^(?:terms(?:\.html)?)/?$ /en/terms/? [R=301,L]
+RewriteRule ^(?:terms(?:\.html)?)/?$ /terms/? [R=301,L]
 
-# Old page URLs
-RewriteRule ^privacy(?:\.html)?/?$ /en/privacy/ [R=301,L]
-RewriteRule ^terms(?:\.html)?/?$ /en/terms/ [R=301,L]
+# Old .html page URLs
+RewriteRule ^privacy\.html$ /privacy/ [R=301,L]
+RewriteRule ^terms\.html$ /terms/ [R=301,L]
 
 # Keep source, archive, and project files off the public site
 RewriteRule ^(?:images/(?:incoming|archive)|Photo|assets|node_modules)(?:/|$) - [F,L]

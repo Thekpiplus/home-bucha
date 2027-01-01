@@ -16,6 +16,8 @@ const files = [
   "sitemap.xml",
   "llms.txt",
   "site.webmanifest",
+  "404.html",
+  "favicon.ico",
   ".htaccess",
 ];
 

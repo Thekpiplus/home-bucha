@@ -2,55 +2,55 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://homebuchaphuket.shop/en/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/en/" />
+    <loc>https://homebuchaphuket.shop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/th/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/" />
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://homebuchaphuket.shop/th/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/en/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/th/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/" />
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://homebuchaphuket.shop/en/terms/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/en/terms/" />
+    <loc>https://homebuchaphuket.shop/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/terms/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/th/terms/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/terms/" />
     <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://homebuchaphuket.shop/th/terms/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/terms/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/th/terms/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/terms/" />
     <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://homebuchaphuket.shop/en/privacy/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/en/privacy/" />
+    <loc>https://homebuchaphuket.shop/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/privacy/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/th/privacy/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/privacy/" />
     <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://homebuchaphuket.shop/th/privacy/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/privacy/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/th/privacy/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/privacy/" />
     <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

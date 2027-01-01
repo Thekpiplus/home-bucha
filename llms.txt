@@ -5,12 +5,12 @@
 Home Bucha is my small craft kombucha brand from Wichit, Phuket. I create and brew the tea carefully (sterilised bottles, clean tools), then sell bottles and pour at Phuket Old Town Sunday Night Market Walking Street.
 
 ## Site map
-- Home: https://homebuchaphuket.shop/en/
-- English: https://homebuchaphuket.shop/en/
+- Home: https://homebuchaphuket.shop/
+- English: https://homebuchaphuket.shop/
 - Thai: https://homebuchaphuket.shop/th/
-- Terms (EN): https://homebuchaphuket.shop/en/terms/
+- Terms (EN): https://homebuchaphuket.shop/terms/
 - Terms (TH): https://homebuchaphuket.shop/th/terms/
-- Privacy (EN): https://homebuchaphuket.shop/en/privacy/
+- Privacy (EN): https://homebuchaphuket.shop/privacy/
 - Privacy (TH): https://homebuchaphuket.shop/th/privacy/
 - XML sitemap: https://homebuchaphuket.shop/sitemap.xml
 

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found | Home Bucha</title>
+  <meta name="description" content="This Home Bucha page could not be found. Go back to the homepage." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#f7e2c8" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/images/favicon-32.webp" type="image/webp" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="legal-page not-found-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="legal-header">
+    <div class="legal-header-inner">
+      <a class="brand" id="not-found-brand" href="/" aria-label="Home Bucha">
+        <span class="brand-mark">
+          <img src="/images/logo.webp" alt="Home Bucha logo" width="120" height="135" />
+        </span>
+      </a>
+      <nav class="legal-nav" aria-label="Legal">
+        <a id="not-found-home-nav" href="/">Home</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn is-active" id="not-found-lang-en" data-lang="en" href="/" hreflang="en">EN</a>
+        <a class="lang-btn" id="not-found-lang-th" data-lang="th" href="/th/" hreflang="th">TH</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="legal-main not-found-main">
+    <p class="section-kicker" id="not-found-kicker">404</p>
+    <h1 id="not-found-title">This page is missing</h1>
+    <p id="not-found-copy">The link may be old or mistyped. You can go back to the Home Bucha homepage.</p>
+    <p class="not-found-actions">
+      <a class="btn btn-primary" id="not-found-home" href="/">Back to homepage</a>
+    </p>
+  </main>
+
+  <footer class="legal-footer">
+    <p id="not-found-place">Brewed in Wichit, Phuket, Thailand</p>
+    <p>© <span id="year"></span> Home Bucha</p>
+  </footer>
+
+  <script>
+    const copy = {
+      en: {
+        title: "Page not found | Home Bucha",
+        kicker: "404",
+        heading: "This page is missing",
+        body: "The link may be old or mistyped. You can go back to the Home Bucha homepage.",
+        home: "Back to homepage",
+        nav: "Home",
+        place: "Brewed in Wichit, Phuket, Thailand",
+      },
+      th: {
+        title: "ไม่พบหน้านี้ | Home Bucha",
+        kicker: "404",
+        heading: "ไม่พบหน้านี้",
+        body: "ลิงก์นี้อาจเก่าหรือพิมพ์ผิด กลับไปหน้าแรกของ Home Bucha ได้เลย",
+        home: "กลับหน้าแรก",
+        nav: "หน้าแรก",
+        place: "หมักที่วิชิต ภูเก็ต",
+      },
+    };
+
+    const pathLang = location.pathname.split("/").filter(Boolean)[0];
+    const saved = localStorage.getItem("hb-lang");
+    const lang = pathLang === "th" || pathLang === "en" ? pathLang : saved === "th" ? "th" : "en";
+    const home = lang === "th" ? "/th/" : "/";
+    const strings = copy[lang];
+
+    document.documentElement.lang = lang;
+    document.title = strings.title;
+    document.getElementById("not-found-kicker").textContent = strings.kicker;
+    document.getElementById("not-found-title").textContent = strings.heading;
+    document.getElementById("not-found-copy").textContent = strings.body;
+    document.getElementById("not-found-home").textContent = strings.home;
+    document.getElementById("not-found-home").href = home;
+    document.getElementById("not-found-home-nav").textContent = strings.nav;
+    document.getElementById("not-found-home-nav").href = home;
+    document.getElementById("not-found-brand").href = home;
+    document.getElementById("not-found-place").textContent = strings.place;
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+
+    document.querySelectorAll(".lang-btn").forEach((link) => {
+      const active = link.dataset.lang === lang;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  </script>
+</body>
+</html>

@@ -179,17 +179,29 @@ const privacyCopy = {
   },
 };
 
-function routeFromPath() {
-  const parts = window.location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
-  const lang = parts[0] === "th" || parts[0] === "en" ? parts[0] : null;
-  const page = parts[1] === "privacy" || parts[1] === "terms" ? parts[1] : null;
-  return { lang, page };
+function pagePath(lang, page) {
+  const prefix = lang === "th" ? "/th" : "";
+  if (page === "privacy") return `${prefix}/privacy/`;
+  if (page === "terms") return `${prefix}/terms/`;
+  return prefix ? `${prefix}/` : "/";
 }
 
-function pagePath(lang, page) {
-  if (page === "privacy") return `/${lang}/privacy/`;
-  if (page === "terms") return `/${lang}/terms/`;
-  return `/${lang}/`;
+function routeFromPath() {
+  const parts = window.location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+  if (parts[0] === "th") {
+    const page = parts[1] === "privacy" || parts[1] === "terms" ? parts[1] : "home";
+    return { lang: "th", page };
+  }
+  if (parts[0] === "en") {
+    const page = parts[1] === "privacy" || parts[1] === "terms" ? parts[1] : "home";
+    return { lang: "en", page };
+  }
+  if (parts[0] === "privacy" || parts[0] === "terms") return { lang: "en", page: parts[0] };
+  if (parts[0] === "privacy.html" || parts[0] === "terms.html") {
+    return { lang: "en", page: parts[0].replace(".html", "") };
+  }
+  if (parts.length === 0) return { lang: "en", page: "home" };
+  return { lang: null, page: null };
 }
 
 function langFromUrl() {
@@ -198,6 +210,19 @@ function langFromUrl() {
   const param = new URLSearchParams(window.location.search).get("lang");
   if (param === "th" || param === "en") return param;
   return null;
+}
+
+function redirectEnglishAlias() {
+  const path = window.location.pathname;
+  if (path === "/en/privacy" || path === "/en/privacy/" || path === "/en/privacy.html") {
+    window.location.replace("/privacy/" + window.location.hash);
+    return true;
+  }
+  if (path === "/en/terms" || path === "/en/terms/" || path === "/en/terms.html") {
+    window.location.replace("/terms/" + window.location.hash);
+    return true;
+  }
+  return false;
 }
 
 function siteOrigin() {
@@ -241,6 +266,7 @@ function setAttr(selector, attr, value) {
 }
 
 function renderLegalPage(pageCopy) {
+  if (redirectEnglishAlias()) return;
   const content = pageCopy[currentLang];
   const page = pageCopy === privacyCopy ? "privacy" : "terms";
   const origin = siteOrigin();

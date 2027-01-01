@@ -69,6 +69,23 @@ async function convertArchive() {
   }
 }
 
+function pngToIco(pngBuffer) {
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(1, 4);
+
+  const entry = Buffer.alloc(16);
+  entry[0] = 32;
+  entry[1] = 32;
+  entry.writeUInt16LE(1, 4);
+  entry.writeUInt16LE(32, 6);
+  entry.writeUInt32LE(pngBuffer.length, 8);
+  entry.writeUInt32LE(22, 12);
+
+  return Buffer.concat([header, entry, pngBuffer]);
+}
+
 async function refreshIcons() {
   const logo = path.join(imagesDir, "logo.webp");
   if (!fs.existsSync(logo)) return;
@@ -77,6 +94,12 @@ async function refreshIcons() {
     .resize(32, 32, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .webp({ quality: 90 })
     .toFile(path.join(imagesDir, "favicon-32.webp"));
+
+  const faviconPng = await sharp(logo)
+    .resize(32, 32, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
+  fs.writeFileSync(path.join(root, "favicon.ico"), pngToIco(faviconPng));
 
   await sharp(logo)
     .resize(180, 180, { fit: "contain", background: { r: 247, g: 226, b: 200, alpha: 1 } })

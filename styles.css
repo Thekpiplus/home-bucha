@@ -1334,6 +1334,16 @@ body.nav-open .menu-toggle span:last-child {
   color: var(--brown);
 }
 
+.not-found-main p {
+  margin: 0 0 1.15rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.not-found-actions {
+  margin-top: 0.4rem;
+}
+
 .legal-sections {
   display: grid;
   gap: 1.15rem;
