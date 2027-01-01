@@ -61,31 +61,35 @@ function write(rel, contents) {
   fs.writeFileSync(file, contents);
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function loadHomeData() {
+  const src = read("script.js");
+  const start = src.indexOf("const copy =");
+  const end = src.indexOf("function siteOrigin");
+  if (start < 0 || end < 0) throw new Error("Could not read homepage copy from script.js");
+  return new Function(`${src.slice(start, end)}; return { copy, flavourGroups, faqs };`)();
+}
+
+function loadLegalData() {
+  const src = read("legal.js");
+  const end = src.indexOf("function pagePath");
+  if (end < 0) throw new Error("Could not read legal copy from legal.js");
+  return new Function(`${src.slice(0, end)}; return { legalCopy, termsCopy, privacyCopy };`)();
+}
+
+const homeData = loadHomeData();
+const legalData = loadLegalData();
+
 const imageAlts = {
-  en: {
-    "alt.logo": "Home Bucha logo",
-    "alt.hero": "Pouring Home Bucha craft kombucha at the Sunday Market stall in Phuket Old Town",
-    "alt.about": "Pouring Home Bucha craft kombucha at Sunday Market in Phuket Old Town",
-    "alt.flavours": "Home Bucha flavour label collection",
-    "alt.stallFront": "Home Bucha craft kombucha stall with bottles on ice and brand signage",
-    "alt.stallServing": "Serving Home Bucha at the market stall near On On Hotel",
-    "alt.market": "Sunday Market street in Phuket Old Town near the Home Bucha stall",
-    "alt.bottles": "Home Bucha bottles with craft labels",
-    "alt.lineQr": "QR code to message Home Bucha on LINE",
-    "alt.igQr": "QR code to message Home Bucha on Instagram",
-  },
-  th: {
-    "alt.logo": "โลโก้ Home Bucha",
-    "alt.hero": "กำลังรินคอมบูชา Home Bucha ที่แผงตลาดวันอาทิตย์ เมืองเก่าภูเก็ต",
-    "alt.about": "กำลังรินคอมบูชาคราฟต์ Home Bucha ที่ตลาดวันอาทิตย์ เมืองเก่าภูเก็ต",
-    "alt.flavours": "รวมฉลากรสชาติคอมบูชา Home Bucha",
-    "alt.stallFront": "แผงคอมบูชา Home Bucha มีขวดแช่น้ำแข็งและป้ายร้าน",
-    "alt.stallServing": "กำลังเสิร์ฟ Home Bucha ที่แผงตลาดใกล้โรงแรมออน ออน",
-    "alt.market": "ถนนตลาดวันอาทิตย์ เมืองเก่าภูเก็ต ใกล้แผง Home Bucha",
-    "alt.bottles": "ขวดคอมบูชา Home Bucha พร้อมฉลากคราฟต์",
-    "alt.lineQr": "คิวอาร์โค้ดสำหรับทัก Home Bucha ทาง LINE",
-    "alt.igQr": "คิวอาร์โค้ดสำหรับทัก Home Bucha ทาง Instagram",
-  },
+  en: homeData.copy.en,
+  th: homeData.copy.th,
 };
 
 const ogImageAlt = {
@@ -99,9 +103,283 @@ function localizeImageAlts(html, lang) {
     if (!keyMatch) return tag;
     const alt = imageAlts[lang][keyMatch[1]];
     if (!alt) return tag;
-    if (/\balt="[^"]*"/.test(tag)) return tag.replace(/\balt="[^"]*"/, `alt="${alt}"`);
-    return tag.replace("<img", `<img alt="${alt}"`);
+    if (/\balt="[^"]*"/.test(tag)) return tag.replace(/\balt="[^"]*"/, `alt="${escapeHtml(alt)}"`);
+    return tag.replace("<img", `<img alt="${escapeHtml(alt)}"`);
   });
+}
+
+function applyI18n(html, strings) {
+  let out = html.replace(
+    /<([a-zA-Z0-9]+)([^>]*\sdata-i18n="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/g,
+    (full, tag, attrs, key) => {
+      if (!strings[key]) return full;
+      return `<${tag}${attrs}>${escapeHtml(strings[key])}</${tag}>`;
+    }
+  );
+
+  out = out.replace(/<([a-zA-Z0-9]+)\b([^>]*\sdata-i18n-placeholder="([^"]+)"[^>]*)>/g, (full, tag, attrs, key) => {
+    if (!strings[key]) return full;
+    if (/\bplaceholder="[^"]*"/.test(attrs)) {
+      return `<${tag}${attrs.replace(/\bplaceholder="[^"]*"/, `placeholder="${escapeHtml(strings[key])}"`)}>`;
+    }
+    return `<${tag}${attrs} placeholder="${escapeHtml(strings[key])}">`;
+  });
+
+  out = out.replace(/<([a-zA-Z0-9]+)\b([^>]*\sdata-i18n-aria="([^"]+)"[^>]*)>/g, (full, tag, attrs, key) => {
+    if (!strings[key]) return full;
+    if (/\baria-label="[^"]*"/.test(attrs)) {
+      return `<${tag}${attrs.replace(/\baria-label="[^"]*"/, `aria-label="${escapeHtml(strings[key])}"`)}>`;
+    }
+    return `<${tag}${attrs} aria-label="${escapeHtml(strings[key])}">`;
+  });
+
+  out = out.replace(/<([a-zA-Z0-9]+)\b([^>]*\sdata-i18n-title="([^"]+)"[^>]*)>/g, (full, tag, attrs, key) => {
+    if (!strings[key]) return full;
+    if (/\btitle="[^"]*"/.test(attrs)) {
+      return `<${tag}${attrs.replace(/\btitle="[^"]*"/, `title="${escapeHtml(strings[key])}"`)}>`;
+    }
+    return `<${tag}${attrs} title="${escapeHtml(strings[key])}">`;
+  });
+
+  return out;
+}
+
+function prerenderHow(html, lang) {
+  const strings = homeData.copy[lang];
+  const steps = [
+    ["how.step1Title", "how.step1Body"],
+    ["how.step2Title", "how.step2Body"],
+    ["how.step3Title", "how.step3Body"],
+    ["how.step4Title", "how.step4Body"],
+  ]
+    .map(
+      ([titleKey, bodyKey], index) => `
+        <li class="how-step">
+          <span class="how-num">${index + 1}</span>
+          <div>
+            <h3>${escapeHtml(strings[titleKey])}</h3>
+            <p>${escapeHtml(strings[bodyKey])}</p>
+          </div>
+        </li>`
+    )
+    .join("");
+
+  return html.replace(
+    /<ol class="how-steps reveal" id="how-steps">[\s\S]*?<\/ol>/,
+    `<ol class="how-steps reveal" id="how-steps">${steps}\n      </ol>`
+  );
+}
+
+function prerenderFlavours(html, lang) {
+  const groups = homeData.flavourGroups
+    .map((group) => {
+      const chips = group.items
+        .map((item) => {
+          const primary = lang === "th" ? item.th : item.en;
+          const secondary = lang === "th" ? item.en : item.th;
+          return `
+            <span class="flavour-chip">
+              <span class="flavour-swatch" style="background:${item.color}"></span>
+              <span class="flavour-chip-name">${escapeHtml(primary)} · ${escapeHtml(secondary)}</span>
+            </span>`;
+        })
+        .join("");
+
+      return `
+        <div class="flavour-group">
+          <h3>${escapeHtml(group[lang])}</h3>
+          <div class="flavour-chips">${chips}
+          </div>
+        </div>`;
+    })
+    .join("");
+
+  return html.replace(
+    /<div class="flavour-groups" id="flavour-groups">[\s\S]*?<\/div>\s*<p class="product-note/,
+    `<div class="flavour-groups" id="flavour-groups">${groups}\n      </div>\n\n      <p class="product-note`
+  );
+}
+
+function prerenderFaqs(html, lang) {
+  const items = homeData.faqs
+    .map((item, index) => {
+      const entry = item[lang];
+      return `
+        <details class="faq-item"${index === 0 ? " open" : ""}>
+          <summary>${escapeHtml(entry.q)}</summary>
+          <p>${escapeHtml(entry.a)}</p>
+        </details>`;
+    })
+    .join("");
+
+  return html.replace(
+    /<div class="faq-list reveal" id="faq-list">[\s\S]*?<\/div>\s*<\/section>/,
+    `<div class="faq-list reveal" id="faq-list">${items}\n      </div>\n    </section>`
+  );
+}
+
+function homeSchema(lang) {
+  const strings = homeData.copy[lang];
+  const flavourNames = homeData.flavourGroups.flatMap((group) =>
+    group.items.map((item) => (lang === "th" ? item.th : item.en))
+  );
+  const pageUrl = `${origin}${pagePath(lang, "home")}`;
+  const image = `${origin}/images/stall-front.webp`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        url: `${origin}/`,
+        name: "Home Bucha",
+        inLanguage: ["en", "th"],
+        description: strings.metaDescription,
+        publisher: { "@id": `${origin}/#business` },
+      },
+      {
+        "@type": ["LocalBusiness", "FoodEstablishment"],
+        "@id": `${origin}/#business`,
+        name: "Home Bucha",
+        alternateName: ["Home Bucha Phuket", "ชาหมัก Home Bucha"],
+        description: strings.metaDescription,
+        url: `${origin}/`,
+        image: [image, `${origin}/images/logo.webp`, `${origin}/images/stall-serving.webp`],
+        telephone: "+66883922276",
+        email: "homebucha.phuket@gmail.com",
+        founder: { "@type": "Person", name: "Adam" },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Wichit",
+          addressRegion: "Phuket",
+          addressCountry: "TH",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 7.8858769,
+          longitude: 98.3905459,
+        },
+        areaServed: { "@type": "AdministrativeArea", name: "Phuket" },
+        knowsLanguage: ["en", "th"],
+        sameAs: ["https://www.instagram.com/homebucha.phuket/", "https://lin.ee/Ny1SDnQ"],
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            telephone: "+66883922276",
+            email: "homebucha.phuket@gmail.com",
+            availableLanguage: ["English", "Thai"],
+          },
+        ],
+        hasMap: "https://www.google.com/maps?q=Phuket+Old+Town+Sunday+Night+Market+Walking+Street",
+        keywords:
+          lang === "th"
+            ? "คอมบูชาภูเก็ต, คอมบูชาหมักเอง, ชาหมัก, ตลาดวันอาทิตย์เมืองเก่า, Home Bucha"
+            : "kombucha Phuket, sparkling kombucha Phuket, craft kombucha, Sunday Market Phuket Old Town, Home Bucha",
+        servesCuisine: "Kombucha",
+        priceRange: "$$",
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Sunday",
+          opens: "16:00",
+          closes: "22:00",
+          description:
+            lang === "th"
+              ? "ตลาดวันอาทิตย์เมืองเก่าภูเก็ต (เวลาโดยประมาณ ยืนยันวันนั้นอีกครั้ง)"
+              : "Phuket Old Town Sunday Night Market Walking Street (typical market hours; confirm on the day)",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${origin}/#faq`,
+        url: `${origin}/#faq`,
+        inLanguage: lang,
+        mainEntity: homeData.faqs.map((item) => ({
+          "@type": "Question",
+          name: item[lang].q,
+          acceptedAnswer: { "@type": "Answer", text: item[lang].a },
+        })),
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${origin}/#flavours`,
+        name: lang === "th" ? "รสชาติ Home Bucha" : "Home Bucha flavours",
+        numberOfItems: flavourNames.length,
+        itemListElement: flavourNames.map((name, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+        })),
+      },
+      {
+        "@type": "HowTo",
+        "@id": `${origin}/#howto`,
+        name: strings["how.title"],
+        description: strings["how.lede"],
+        inLanguage: lang,
+        totalTime: "P7D",
+        step: [1, 2, 3, 4].map((position) => ({
+          "@type": "HowToStep",
+          position,
+          name: strings[`how.step${position}Title`],
+          text: strings[`how.step${position}Body`],
+        })),
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: strings.metaTitle,
+        description: strings.metaDescription,
+        isPartOf: { "@id": `${origin}/#website` },
+        about: { "@id": `${origin}/#business` },
+        inLanguage: lang,
+        primaryImageOfPage: image,
+        mainEntity: [
+          { "@id": `${origin}/#business` },
+          { "@id": `${origin}/#faq` },
+          { "@id": `${origin}/#howto` },
+          { "@id": `${origin}/#flavours` },
+        ],
+      },
+    ],
+  };
+}
+
+function legalSchema(lang, page) {
+  const meta = legalMeta[page][lang];
+  const pageUrl = `${origin}${pagePath(lang, page)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: meta.title,
+    description: meta.description,
+    inLanguage: lang,
+    isPartOf: { "@id": `${origin}/#website` },
+    about: { "@id": `${origin}/#business` },
+    dateModified: "2027-01-01",
+  };
+}
+
+function prerenderLegalSections(html, lang, page) {
+  const content = (page === "privacy" ? legalData.privacyCopy : legalData.termsCopy)[lang];
+  const sections = content.sections
+    .map(
+      (section) => `
+      <section class="legal-block">
+        <h2>${escapeHtml(section.h)}</h2>
+        <p>${escapeHtml(section.p)}</p>
+      </section>`
+    )
+    .join("");
+
+  return html.replace(
+    /<div id="legal-sections" class="legal-sections">[\s\S]*?<\/div>\s*<p class="legal-back">/,
+    `<div id="legal-sections" class="legal-sections">${sections}\n    </div>\n    <p class="legal-back">`
+  );
 }
 
 function pagePath(lang, page) {
@@ -112,9 +390,10 @@ function pagePath(lang, page) {
 }
 
 function setLangSwitch(html, lang, page) {
+  const languageLabel = lang === "th" ? "ภาษา" : "Language";
   return html.replace(
-    /<div class="lang-switch([^"]*)" role="group" aria-label="Language">[\s\S]*?<\/div>/g,
-    `<div class="lang-switch$1" role="group" aria-label="Language">
+    /<div class="lang-switch([^"]*)" role="group" aria-label="[^"]*"(?: data-i18n-aria="a11y.language")?>[\s\S]*?<\/div>/g,
+    `<div class="lang-switch$1" role="group" aria-label="${languageLabel}" data-i18n-aria="a11y.language">
             <a class="lang-btn${lang === "en" ? " is-active" : ""}" data-lang="en" href="${pagePath("en", page)}" hreflang="en"${lang === "en" ? ' aria-current="true"' : ""}>EN</a>
             <a class="lang-btn${lang === "th" ? " is-active" : ""}" data-lang="th" href="${pagePath("th", page)}" hreflang="th"${lang === "th" ? ' aria-current="true"' : ""}>TH</a>
           </div>`
@@ -182,8 +461,16 @@ function localizeHome(html, lang) {
     .replace(
       /<meta property="og:image:alt" content="[^"]*" \/>/,
       `<meta property="og:image:alt" content="${ogImageAlt[lang]}" />`
+    )
+    .replace(
+      /<script type="application\/ld\+json" id="schema-graph">[\s\S]*?<\/script>/,
+      `<script type="application/ld+json" id="schema-graph">\n  ${JSON.stringify(homeSchema(lang), null, 2)}\n  </script>`
     );
 
+  out = applyI18n(out, homeData.copy[lang]);
+  out = prerenderHow(out, lang);
+  out = prerenderFlavours(out, lang);
+  out = prerenderFaqs(out, lang);
   out = localizeImageAlts(setLangSwitch(out, lang, "home"), lang);
   return out;
 }
@@ -230,12 +517,18 @@ function localizeLegal(html, lang, page) {
       `<meta name="twitter:description" content="${meta.description}" />`
     )
     .replace(/<h1 id="legal-title">[\s\S]*?<\/h1>/, `<h1 id="legal-title">${meta.h1}</h1>`)
+    .replace(
+      /<script type="application\/ld\+json" id="legal-schema">[\s\S]*?<\/script>/,
+      `<script type="application/ld+json" id="legal-schema">\n  ${JSON.stringify(legalSchema(lang, page), null, 2)}\n  </script>`
+    )
     .replaceAll('href="/"', `href="${pagePath(lang, "home")}"`)
     .replaceAll('href="/terms/"', `href="${pagePath(lang, "terms")}"`)
     .replaceAll('href="/privacy/"', `href="${pagePath(lang, "privacy")}"`)
     .replaceAll('href="/th/terms/"', `href="${pagePath("th", "terms")}"`)
     .replaceAll('href="/th/privacy/"', `href="${pagePath("th", "privacy")}"`);
 
+  out = prerenderLegalSections(out, lang, page);
+  out = applyI18n(out, legalData.legalCopy[lang]);
   out = localizeImageAlts(setLangSwitch(out, lang, page), lang);
   return out;
 }

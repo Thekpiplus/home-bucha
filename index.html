@@ -238,7 +238,7 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
   <header class="site-header" id="top">
     <div class="header-inner">
@@ -248,7 +248,7 @@
         </span>
       </a>
 
-      <nav class="nav" id="site-nav" aria-label="Primary">
+      <nav class="nav" id="site-nav" aria-label="Primary" data-i18n-aria="a11y.primary">
         <p class="nav-label" data-i18n="nav.menuLabel">Menu</p>
         <div class="nav-links">
           <a href="#top" data-i18n="nav.home">Home</a>
@@ -262,7 +262,7 @@
         </div>
         <div class="nav-drawer-actions">
           <a class="btn btn-primary" href="#contact" data-i18n="nav.order">Ask About an Order</a>
-          <div class="lang-switch lang-switch-drawer" role="group" aria-label="Language">
+          <div class="lang-switch lang-switch-drawer" role="group" aria-label="Language" data-i18n-aria="a11y.language">
             <a class="lang-btn is-active" data-lang="en" href="/" hreflang="en" aria-current="true">EN</a>
             <a class="lang-btn" data-lang="th" href="/th/" hreflang="th">TH</a>
           </div>
@@ -270,12 +270,12 @@
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switch lang-switch-header" role="group" aria-label="Language">
+        <div class="lang-switch lang-switch-header" role="group" aria-label="Language" data-i18n-aria="a11y.language">
           <a class="lang-btn is-active" data-lang="en" href="/" hreflang="en" aria-current="true">EN</a>
           <a class="lang-btn" data-lang="th" href="/th/" hreflang="th">TH</a>
         </div>
         <a class="btn btn-small btn-primary header-order" href="#contact" data-i18n="nav.order">Ask About an Order</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-aria="a11y.menu">
           <span></span><span></span>
         </button>
       </div>
@@ -441,6 +441,7 @@
       <div class="find-map reveal">
         <iframe
           title="Phuket Old Town Sunday Night Market Walking Street"
+          data-i18n-title="a11y.map"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3761.6877893004826!2d98.39054589999999!3d7.8858768999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x305031d9786403c1%3A0xa6cf49d36880a3f2!2sPhuket%20Old%20Town%20Sunday%20Night%20Market%20Walking%20Street!5e1!3m2!1sen!2sth!4v1793877664581!5m2!1sen!2sth"
           width="600"
           height="450"
@@ -469,7 +470,8 @@
           <div class="video-frame">
             <iframe
               src="https://www.youtube-nocookie.com/embed/8YktZtBBjps"
-              title="Recommended kombucha video 1"
+              title="Recommended kombucha video: what kombucha is"
+              data-i18n-title="a11y.video1"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
               loading="lazy"
@@ -481,7 +483,8 @@
           <div class="video-frame">
             <iframe
               src="https://www.youtube-nocookie.com/embed/hmNGIdV2XBA"
-              title="Recommended kombucha video 2"
+              title="Recommended kombucha video: how kombucha is made"
+              data-i18n-title="a11y.video2"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
               loading="lazy"
@@ -493,7 +496,8 @@
           <div class="video-frame">
             <iframe
               src="https://www.youtube-nocookie.com/embed/fvTaihGPL4I"
-              title="Recommended kombucha video 3"
+              title="Recommended kombucha video: tasting notes"
+              data-i18n-title="a11y.video3"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
               loading="lazy"
@@ -552,7 +556,7 @@
 
           <form class="enquiry" id="enquiry-form" novalidate>
             <p class="enquiry-label" data-i18n="enquiry.about">What do you need?</p>
-            <div class="enquiry-type" role="group" aria-label="Enquiry type">
+            <div class="enquiry-type" role="group" aria-label="Enquiry type" data-i18n-aria="a11y.enquiry">
               <label class="enquiry-chip">
                 <input type="radio" name="enquiry-type" value="order" checked />
                 <span data-i18n="enquiry.order">Bottles / order</span>
@@ -632,7 +636,7 @@
           <p class="footer-maker" data-i18n="footer.maker">Brewed by me</p>
         </div>
 
-        <nav class="footer-nav" aria-label="Footer">
+        <nav class="footer-nav" aria-label="Footer" data-i18n-aria="a11y.footer">
           <p class="footer-heading" data-i18n="footer.explore">Explore</p>
           <ul>
             <li><a href="#flavours" data-i18n="nav.flavours">Flavours</a></li>
@@ -676,7 +680,7 @@
     </div>
   </footer>
 
-  <div class="mobile-order-bar" aria-label="Quick order">
+  <div class="mobile-order-bar" aria-label="Quick order" data-i18n-aria="a11y.quickOrder">
     <a class="btn btn-ghost" href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer" data-i18n="contact.lineShort">LINE</a>
     <a class="btn btn-primary" href="#contact" data-i18n="nav.orderShort">Order</a>
   </div>

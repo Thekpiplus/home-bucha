@@ -7,6 +7,9 @@ const legalCopy = {
     "legal.updated": "Last updated: 1 January 2027",
     "footer.place": "Brewed in Wichit, Phuket, Thailand",
     "alt.logo": "Home Bucha logo",
+    "a11y.skip": "Skip to content",
+    "a11y.legal": "Legal",
+    "a11y.language": "Language",
   },
   th: {
     "nav.home": "หน้าแรก",
@@ -16,6 +19,9 @@ const legalCopy = {
     "legal.updated": "อัปเดตล่าสุด: 1 มกราคม 2027",
     "footer.place": "หมักที่วิชิต ภูเก็ต",
     "alt.logo": "โลโก้ Home Bucha",
+    "a11y.skip": "ข้ามไปยังเนื้อหา",
+    "a11y.legal": "ข้อมูลทางกฎหมาย",
+    "a11y.language": "ภาษา",
   },
 };
 
@@ -248,6 +254,10 @@ function applyLegalShell(lang) {
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
     const key = el.getAttribute("data-i18n-alt");
     if (strings[key]) el.setAttribute("alt", strings[key]);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (strings[key]) el.setAttribute("aria-label", strings[key]);
   });
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     const active = btn.dataset.lang === lang;

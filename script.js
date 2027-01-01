@@ -104,6 +104,17 @@ const copy = {
     "alt.bottles": "Home Bucha bottles with craft labels",
     "alt.lineQr": "QR code to message Home Bucha on LINE",
     "alt.igQr": "QR code to message Home Bucha on Instagram",
+    "a11y.skip": "Skip to content",
+    "a11y.primary": "Primary",
+    "a11y.language": "Language",
+    "a11y.menu": "Menu",
+    "a11y.footer": "Footer",
+    "a11y.enquiry": "Enquiry type",
+    "a11y.quickOrder": "Quick order",
+    "a11y.map": "Phuket Old Town Sunday Night Market Walking Street",
+    "a11y.video1": "Recommended kombucha video: what kombucha is",
+    "a11y.video2": "Recommended kombucha video: how kombucha is made",
+    "a11y.video3": "Recommended kombucha video: tasting notes",
     metaTitle: "Kombucha in Phuket | Home Bucha",
     metaDescription:
       "I brew craft kombucha in Phuket — Home Bucha. Naturally sparkling tea: Original, Passion Fruit, Pandan and more at Sunday Market Old Town. Call, LINE, Instagram or email.",
@@ -212,6 +223,17 @@ const copy = {
     "alt.bottles": "ขวดคอมบูชา Home Bucha พร้อมฉลากคราฟต์",
     "alt.lineQr": "คิวอาร์โค้ดสำหรับทัก Home Bucha ทาง LINE",
     "alt.igQr": "คิวอาร์โค้ดสำหรับทัก Home Bucha ทาง Instagram",
+    "a11y.skip": "ข้ามไปยังเนื้อหา",
+    "a11y.primary": "เมนูหลัก",
+    "a11y.language": "ภาษา",
+    "a11y.menu": "เมนู",
+    "a11y.footer": "ส่วนท้ายเว็บ",
+    "a11y.enquiry": "ประเภทคำถาม",
+    "a11y.quickOrder": "สั่งด่วน",
+    "a11y.map": "แผนที่ตลาดนัดวันอาทิตย์เมืองเก่าภูเก็ต",
+    "a11y.video1": "คลิปแนะนำว่าคอมบูชาคืออะไร",
+    "a11y.video2": "คลิปแนะนำวิธีหมักคอมบูชา",
+    "a11y.video3": "คลิปแนะนำรสชาติคอมบูชา",
     metaTitle: "คอมบูชาหมักเองที่ภูเก็ต | Home Bucha",
     metaDescription:
       "Home Bucha คอมบูชาหมักเองที่ภูเก็ต ชาหมักรสเปรี้ยวสดชื่น ซ่าเบา ๆ รสดั้งเดิม เสาวรส ใบเตย และอีกหลายรส ที่ตลาดวันอาทิตย์เมืองเก่า ทัก LINE อีเมล หรือโทร 088-392-2276",
@@ -598,6 +620,16 @@ function applyCopy(lang, { syncUrl = false } = {}) {
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
     const key = el.getAttribute("data-i18n-alt");
     if (strings[key]) el.setAttribute("alt", strings[key]);
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (strings[key]) el.setAttribute("aria-label", strings[key]);
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-title");
+    if (strings[key]) el.setAttribute("title", strings[key]);
   });
 
   syncLangButtons(lang);

@@ -29,10 +29,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json" id="legal-schema"></script>
+  <script type="application/ld+json" id="legal-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://homebuchaphuket.shop/privacy/#webpage",
+    "url": "https://homebuchaphuket.shop/privacy/",
+    "name": "Privacy Policy | Home Bucha Phuket",
+    "description": "How Home Bucha in Phuket handles contact messages, the enquiry form, language storage, and third-party maps or videos on this site.",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://homebuchaphuket.shop/#website" },
+    "about": { "@id": "https://homebuchaphuket.shop/#business" },
+    "dateModified": "2027-01-01"
+  }
+  </script>
 </head>
 <body class="legal-page">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
   <header class="legal-header">
     <div class="legal-header-inner">
@@ -41,12 +54,12 @@
           <img src="/images/logo.webp" alt="Home Bucha logo" data-i18n-alt="alt.logo" width="120" height="135" />
         </span>
       </a>
-      <nav class="legal-nav" aria-label="Legal">
+      <nav class="legal-nav" aria-label="Legal" data-i18n-aria="a11y.legal">
         <a href="/" data-i18n="nav.home">Home</a>
         <a href="/terms/" data-lang-link data-i18n="nav.terms">Terms</a>
         <a href="/privacy/" data-lang-link data-i18n="nav.privacy" aria-current="page">Privacy</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="a11y.language">
         <a class="lang-btn is-active" data-lang="en" href="/privacy/" hreflang="en" aria-current="true">EN</a>
         <a class="lang-btn" data-lang="th" href="/th/privacy/" hreflang="th">TH</a>
       </div>

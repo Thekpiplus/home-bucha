@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body class="legal-page not-found-page">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" id="not-found-skip" href="#main">Skip to content</a>
 
   <header class="legal-header">
     <div class="legal-header-inner">
@@ -25,10 +25,10 @@
           <img src="/images/logo.webp" alt="Home Bucha logo" id="not-found-logo" width="120" height="135" />
         </span>
       </a>
-      <nav class="legal-nav" aria-label="Legal">
+      <nav class="legal-nav" id="not-found-nav" aria-label="Legal">
         <a id="not-found-home-nav" href="/">Home</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" id="not-found-lang" role="group" aria-label="Language">
         <a class="lang-btn is-active" id="not-found-lang-en" data-lang="en" href="/" hreflang="en">EN</a>
         <a class="lang-btn" id="not-found-lang-th" data-lang="th" href="/th/" hreflang="th">TH</a>
       </div>
@@ -61,6 +61,9 @@
         nav: "Home",
         place: "Brewed in Wichit, Phuket, Thailand",
         logo: "Home Bucha logo",
+        skip: "Skip to content",
+        legal: "Legal",
+        language: "Language",
       },
       th: {
         title: "ไม่พบหน้านี้ | Home Bucha",
@@ -72,6 +75,9 @@
         nav: "หน้าแรก",
         place: "หมักที่วิชิต ภูเก็ต",
         logo: "โลโก้ Home Bucha",
+        skip: "ข้ามไปยังเนื้อหา",
+        legal: "ข้อมูลทางกฎหมาย",
+        language: "ภาษา",
       },
     };
 
@@ -95,6 +101,9 @@
     document.getElementById("not-found-brand").href = home;
     document.getElementById("not-found-place").textContent = strings.place;
     document.getElementById("not-found-logo").alt = strings.logo;
+    document.getElementById("not-found-skip").textContent = strings.skip;
+    document.getElementById("not-found-nav").setAttribute("aria-label", strings.legal);
+    document.getElementById("not-found-lang").setAttribute("aria-label", strings.language);
     document.getElementById("year").textContent = String(new Date().getFullYear());
 
     document.querySelectorAll(".lang-btn").forEach((link) => {
