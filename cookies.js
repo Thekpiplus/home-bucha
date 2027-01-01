@@ -4,14 +4,14 @@
   const copy = {
     en: {
       title: "Cookies on this site",
-      body: "I use simple browser storage to remember your language and this notice. There are no advertising cookies.",
+      body: "I use Google Tag Manager for visit statistics, and simple browser storage to remember your language and this notice.",
       privacy: "Read the Privacy Policy",
       ok: "Got it",
       close: "Close cookie notice",
     },
     th: {
       title: "คุกกี้บนเว็บนี้",
-      body: "เว็บนี้เก็บค่าในเบราว์เซอร์เพื่อจำภาษาและข้อความนี้ ไม่มีคุกกี้โฆษณา",
+      body: "เว็บนี้ใช้ Google Tag Manager เพื่อดูสถิติการเข้าชม และเก็บค่าในเบราว์เซอร์เพื่อจำภาษาและข้อความนี้",
       privacy: "อ่านนโยบายความเป็นส่วนตัว",
       ok: "เข้าใจแล้ว",
       close: "ปิดข้อความคุกกี้",

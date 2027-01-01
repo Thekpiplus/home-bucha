@@ -25,13 +25,13 @@ const legalMeta = {
     en: {
       title: "Privacy Policy | Home Bucha Phuket",
       description:
-        "How Home Bucha in Phuket handles contact messages, the enquiry form, language storage, and third-party maps or videos on this site.",
+        "How Home Bucha in Phuket handles contact messages, language storage, Google Tag Manager, and third-party maps or videos.",
       h1: "Privacy Policy",
     },
     th: {
       title: "นโยบายความเป็นส่วนตัว | Home Bucha ภูเก็ต",
       description:
-        "นโยบายความเป็นส่วนตัวของ Home Bucha ที่ภูเก็ต ว่าเว็บจัดการข้อความ ฟอร์มสอบถาม การจำภาษา และแผนที่หรือคลิปจากบริการอื่นอย่างไร",
+        "นโยบายความเป็นส่วนตัวของ Home Bucha ที่ภูเก็ต เรื่องข้อความ การจำภาษา Google Tag Manager และบริการอื่นบนเว็บ",
       h1: "นโยบายความเป็นส่วนตัว",
     },
   },
