@@ -1,199 +1,5 @@
-const legalCopy = {
-  en: {
-    "nav.home": "Home",
-    "nav.terms": "Terms",
-    "nav.privacy": "Privacy",
-    "legal.back": "Back to Home Bucha",
-    "legal.updated": "Last updated: 1 January 2027",
-    "footer.place": "Brewed in Wichit, Phuket, Thailand",
-    "alt.logo": "Home Bucha logo",
-    "a11y.skip": "Skip to content",
-    "a11y.legal": "Legal",
-    "a11y.language": "Language",
-  },
-  th: {
-    "nav.home": "หน้าแรก",
-    "nav.terms": "เงื่อนไข",
-    "nav.privacy": "ความเป็นส่วนตัว",
-    "legal.back": "กลับไป Home Bucha",
-    "legal.updated": "อัปเดตล่าสุด: 1 มกราคม 2027",
-    "footer.place": "หมักที่วิชิต ภูเก็ต",
-    "alt.logo": "โลโก้ Home Bucha",
-    "a11y.skip": "ข้ามไปยังเนื้อหา",
-    "a11y.legal": "ข้อมูลทางกฎหมาย",
-    "a11y.language": "ภาษา",
-  },
-};
-
-const termsCopy = {
-  en: {
-    title: "Terms & Conditions | Home Bucha Phuket",
-    description:
-      "Terms for buying Home Bucha craft kombucha in Phuket: storage, orders, wholesale, Sunday Market sales, and website information.",
-    h1: "Terms & Conditions",
-    sections: [
-      {
-        h: "1. Who we are",
-        p: "Home Bucha is a small craft kombucha brand brewed in Wichit, Phuket, Thailand by Adam. These terms cover this website and orders or enquiries made through our contact channels.",
-      },
-      {
-        h: "2. Our product",
-        p: "Home Bucha is naturally fermented sparkling tea (kombucha). Bottles should be kept refrigerated, opened slowly, and enjoyed before the best-before date on the label. A little natural sediment can appear. We do not make medical or health claims.",
-      },
-      {
-        h: "3. Hygiene & care",
-        p: "I brew carefully: clean tools, sterilised bottles, and careful bottling. Still, fermented drinks are living products. Store and handle them as labelled.",
-      },
-      {
-        h: "4. Orders & wholesale",
-        p: "Orders and cafe/restaurant wholesale enquiries are arranged by LINE, Instagram, phone, or email. Availability, price, pickup, and delivery are confirmed when we reply. Market pours and bottle sales at Sunday Market follow what is available that day.",
-      },
-      {
-        h: "5. Website content",
-        p: "Flavours, photos, and copy on this site are for information. Stock can change. Third-party videos and maps are provided for convenience and are not Home Bucha content.",
-      },
-      {
-        h: "6. Liability",
-        p: "To the extent allowed by Thai law, Home Bucha is not responsible for loss from misuse, poor storage, or information from third-party sites linked here.",
-      },
-      {
-        h: "7. Changes",
-        p: "I may update these terms from time to time. The date at the top of this page shows the latest version.",
-      },
-      {
-        h: "8. Contact",
-        p: "Questions: homebucha.phuket@gmail.com · 088-392-2276 · LINE https://lin.ee/Ny1SDnQ · Instagram @homebucha.phuket",
-        html: true,
-      },
-    ],
-  },
-  th: {
-    title: "ข้อกำหนดและเงื่อนไข | Home Bucha ภูเก็ต",
-    description:
-      "ข้อกำหนดการซื้อคอมบูชา Home Bucha ที่ภูเก็ต ทั้งการเก็บรักษา การสั่งซื้อ ขายส่ง การขายที่ตลาดวันอาทิตย์ และข้อมูลบนเว็บ",
-    h1: "ข้อกำหนดและเงื่อนไข",
-    sections: [
-      {
-        h: "1. เราคือใคร",
-        p: "Home Bucha คือคอมบูชาที่ผมหมักเองที่วิชิต ภูเก็ต ข้อกำหนดนี้ใช้กับเว็บไซต์ และการสั่งหรือสอบถามผ่านช่องทางติดต่อของเรา",
-      },
-      {
-        h: "2. สินค้าของเรา",
-        p: "Home Bucha คือชาหมักคอมบูชา รสเปรี้ยวสดชื่น ซ่าเบา ๆ ควรเก็บในตู้เย็น เปิดฝาช้า ๆ และดื่มก่อนวันหมดอายุบนฉลาก อาจมีตะกอนเล็กน้อยจากการหมัก เราไม่ได้อ้างสรรพคุณทางการแพทย์หรือสุขภาพ",
-      },
-      {
-        h: "3. ความสะอาดและการดูแล",
-        p: "ผมทำความสะอาดอุปกรณ์และฆ่าเชื้อขวดก่อนบรรจุทุกครั้ง เครื่องดื่มหมักเป็นของมีชีวิต โปรดเก็บและใช้ตามฉลาก",
-      },
-      {
-        h: "4. การสั่งซื้อและขายส่ง",
-        p: "สั่งซื้อหรือสอบถามวางขายที่คาเฟ่/ร้านอาหาร ทักทาง LINE Instagram โทร หรืออีเมลได้ ของที่มี ราคา การมารับ หรือจัดส่ง จะยืนยันเมื่อผมตอบกลับ การขายที่ตลาดวันอาทิตย์ขึ้นกับของที่มีในวันนั้น",
-      },
-      {
-        h: "5. เนื้อหาบนเว็บไซต์",
-        p: "รสชาติ รูป และข้อความบนเว็บมีไว้ให้ข้อมูล ของอาจเปลี่ยนตามรอบหมัก คลิปและแผนที่จากช่องอื่นมีไว้เพื่อความสะดวก ไม่ใช่เนื้อหาของ Home Bucha",
-      },
-      {
-        h: "6. ความรับผิด",
-        p: "ภายใต้กฎหมายไทย Home Bucha ไม่รับผิดชอบความเสียหายจากการใช้ผิดวิธี การเก็บไม่ถูก หรือข้อมูลจากเว็บไซต์อื่นที่ลิงก์มา",
-      },
-      {
-        h: "7. การเปลี่ยนแปลง",
-        p: "อาจมีการอัปเดตเงื่อนไขเป็นครั้งคราว วันที่ด้านบนของหน้านี้คือเวอร์ชันล่าสุด",
-      },
-      {
-        h: "8. ติดต่อ",
-        p: "สอบถาม: homebucha.phuket@gmail.com · โทร 088-392-2276 · LINE https://lin.ee/Ny1SDnQ · Instagram @homebucha.phuket",
-        html: true,
-      },
-    ],
-  },
-};
-
-const privacyCopy = {
-  en: {
-    title: "Privacy Policy | Home Bucha Phuket",
-    description:
-      "How Home Bucha in Phuket handles contact messages, language storage, Google Tag Manager, and third-party maps or videos.",
-    h1: "Privacy Policy",
-    sections: [
-      {
-        h: "1. Overview",
-        p: "Home Bucha respects your privacy. This site is a simple brochure and contact page. I do not run user accounts or a customer database on this website.",
-      },
-      {
-        h: "2. What you share with me",
-        p: "If you message me on LINE, Instagram, phone, or email — including the enquiry form that opens your email or LINE — you choose what to send (for example flavours and quantity). That conversation stays on those apps or in email. I use it only to reply about orders, wholesale, or questions.",
-      },
-      {
-        h: "3. Enquiry form",
-        p: "The form on this site builds a message in your browser. It does not upload your text to our server. “Send on LINE” may copy the message so you can paste it; “Email me” opens your mail app with the text filled in.",
-      },
-      {
-        h: "4. Language preference",
-        p: "We may store your language choice (EN/TH) in your browser’s local storage so the site can remember it. You can clear this anytime in your browser settings.",
-      },
-      {
-        h: "5. Third-party services",
-        p: "This site may load Google Tag Manager, Google Fonts, Google Maps, and YouTube embeds. Those providers may collect technical data under their own policies. Instagram, LINE, and email providers also have their own privacy terms when you contact me there.",
-      },
-      {
-        h: "6. Cookies & tracking",
-        p: "This site uses Google Tag Manager for visit statistics. Your browser may also keep a language choice and a note that you closed the cookie banner. Google Fonts, Maps, and YouTube may set their own cookies under their policies. You can close the banner anytime, or clear site data in your browser settings.",
-      },
-      {
-        h: "7. Your requests",
-        p: "To ask about personal data you sent me directly, email homebucha.phuket@gmail.com or message on LINE.",
-        html: true,
-      },
-      {
-        h: "8. Updates",
-        p: "This policy may change when the site or contact methods change. The date at the top shows the latest version.",
-      },
-    ],
-  },
-  th: {
-    title: "นโยบายความเป็นส่วนตัว | Home Bucha ภูเก็ต",
-    description:
-      "นโยบายความเป็นส่วนตัวของ Home Bucha ที่ภูเก็ต เรื่องข้อความ การจำภาษา Google Tag Manager และบริการอื่นบนเว็บ",
-    h1: "นโยบายความเป็นส่วนตัว",
-    sections: [
-      {
-        h: "1. ภาพรวม",
-        p: "Home Bucha ให้ความสำคัญกับความเป็นส่วนตัว เว็บนี้เป็นหน้าแนะนำและติดต่อเท่านั้น ไม่มีระบบสมาชิกหรือฐานข้อมูลลูกค้าบนเว็บไซต์",
-      },
-      {
-        h: "2. ข้อมูลที่คุณส่งมาหาผม",
-        p: "ถ้าทักทาง LINE Instagram โทร หรืออีเมล รวมถึงฟอร์มสอบถามบนเว็บ คุณเป็นคนเลือกว่าจะส่งอะไร เช่น รสและจำนวน การคุยอยู่บนแอปหรืออีเมลนั้น ผมใช้เพื่อตอบเรื่องสั่งซื้อ ขายส่ง หรือคำถามเท่านั้น",
-      },
-      {
-        h: "3. ฟอร์มสอบถาม",
-        p: "ฟอร์มบนเว็บสร้างข้อความในเบราว์เซอร์ของคุณ ไม่ได้อัปโหลดไปเซิร์ฟเวอร์ของเรา ปุ่ม “ส่งทาง LINE” อาจคัดลอกข้อความให้วางต่อ ส่วน “ส่งอีเมล” จะเปิดแอปอีเมลพร้อมข้อความ",
-      },
-      {
-        h: "4. การตั้งค่าภาษา",
-        p: "อาจเก็บภาษาที่เลือก (EN/TH) ใน local storage ของเบราว์เซอร์ เพื่อให้เว็บจำได้ ล้างได้ทุกเมื่อในการตั้งค่าเบราว์เซอร์",
-      },
-      {
-        h: "5. บริการบุคคลที่สาม",
-        p: "เว็บอาจโหลด Google Tag Manager, Google Fonts, Google Maps และ YouTube ผู้ให้บริการเหล่านี้อาจเก็บข้อมูลเทคนิคตามนโยบายของตน Instagram LINE และอีเมลก็มีนโยบายของตัวเองเมื่อคุณติดต่อผ่านช่องทางนั้น",
-      },
-      {
-        h: "6. คุกกี้และการติดตาม",
-        p: "เว็บนี้ใช้ Google Tag Manager เพื่อดูสถิติการเข้าชม เบราว์เซอร์อาจจำภาษาที่เลือก และจำว่าคุณปิดแถบคุกกี้แล้ว Google Fonts, Maps และ YouTube อาจตั้งคุกกี้ตามนโยบายของตน ปิดแถบได้ทุกเมื่อ หรือล้างข้อมูลเว็บในการตั้งค่าเบราว์เซอร์",
-      },
-      {
-        h: "7. การขอข้อมูล",
-        p: "ถ้าอยากสอบถามเรื่องข้อมูลที่ส่งมาหาผมโดยตรง อีเมล homebucha.phuket@gmail.com หรือทักทาง LINE ได้ครับ",
-        html: true,
-      },
-      {
-        h: "8. การอัปเดต",
-        p: "นโยบายนี้อาจเปลี่ยนเมื่อเว็บหรือช่องทางติดต่อเปลี่ยน วันที่ด้านบนคือเวอร์ชันล่าสุด",
-      },
-    ],
-  },
-};
+/* Legal page behaviour. Copy lives in legal-content.js. */
+const { legalCopy, termsCopy, privacyCopy } = window.HB_LEGAL_CONTENT;
 
 function escapeHtml(value) {
   return String(value)
@@ -203,24 +9,34 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function linkifyLegal(text) {
+  const site = window.HB_SITE || {};
+  const email = site.email || "homebucha.phuket@gmail.com";
+  const phoneDisplay = site.phoneDisplay || "088-392-2276";
+  const phone = site.phone || "+66883922276";
+  const line = site.line || "https://lin.ee/Ny1SDnQ";
+  const instagram = site.instagram || "https://www.instagram.com/homebucha.phuket/";
+  const instagramHandle = site.instagramHandle || "@homebucha.phuket";
+  const lineLabel = line.replace(/^https?:\/\//, "");
+
   return escapeHtml(text)
+    .replace(new RegExp(escapeRegExp(email), "g"), `<a href="mailto:${email}">${email}</a>`)
+    .replace(new RegExp(escapeRegExp(phoneDisplay), "g"), `<a href="tel:${phone}">${phoneDisplay}</a>`)
     .replace(
-      /homebucha\.phuket@gmail\.com/g,
-      '<a href="mailto:homebucha.phuket@gmail.com">homebucha.phuket@gmail.com</a>'
-    )
-    .replace(/088-392-2276/g, '<a href="tel:+66883922276">088-392-2276</a>')
-    .replace(
-      /https:\/\/lin\.ee\/Ny1SDnQ/g,
-      '<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">lin.ee/Ny1SDnQ</a>'
+      new RegExp(escapeRegExp(line), "g"),
+      `<a href="${line}" target="_blank" rel="noopener noreferrer">${lineLabel}</a>`
     )
     .replace(
-      /@homebucha\.phuket/g,
-      '<a href="https://www.instagram.com/homebucha.phuket/" target="_blank" rel="noopener noreferrer">@homebucha.phuket</a>'
+      new RegExp(escapeRegExp(instagramHandle), "g"),
+      `<a href="${instagram}" target="_blank" rel="noopener noreferrer">${instagramHandle}</a>`
     )
     .replace(
       /\bLINE\b/g,
-      '<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">LINE</a>'
+      `<a href="${line}" target="_blank" rel="noopener noreferrer">LINE</a>`
     );
 }
 
@@ -271,8 +87,12 @@ function redirectEnglishAlias() {
 }
 
 function siteOrigin() {
-  if (/localhost|127\.0\.0\.1/.test(window.location.hostname)) return window.location.origin;
-  return "https://homebuchaphuket.shop";
+  const configured = window.HB_SITE && window.HB_SITE.origin;
+  if (configured && !/localhost|127\.0\.0\.1/.test(window.location.hostname)) {
+    return configured.replace(/\/$/, "");
+  }
+  if (window.location.protocol.startsWith("http")) return window.location.origin;
+  return (configured || "https://homebuchaphuket.shop").replace(/\/$/, "");
 }
 
 let currentLang = langFromUrl() || localStorage.getItem("hb-lang") || "en";
@@ -394,7 +214,7 @@ function renderLegalPage(pageCopy) {
   localStorage.setItem("hb-lang", currentLang);
 }
 
-function setupLegalLang(pageCopy) {
+function setupLegalLang() {
   document.querySelectorAll(".lang-btn").forEach((link) => {
     link.addEventListener("click", () => {
       localStorage.setItem("hb-lang", link.dataset.lang === "th" ? "th" : "en");

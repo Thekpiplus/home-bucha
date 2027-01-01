@@ -1,112 +1,35 @@
 const fs = require("fs");
-const path = require("path");
+const homeData = require("../content.js");
+const legalData = require("../legal-content.js");
+const {
+  dist,
+  origin,
+  site,
+  read,
+  write,
+  escapeHtml,
+  linkifyLegal,
+  pagePath,
+  redirectPage,
+} = require("./lib");
 
-const root = path.join(__dirname, "..");
-const dist = path.join(root, "dist");
-const origin = "https://homebuchaphuket.shop";
-
-const homeMeta = {
-  en: {
-    title: "Kombucha in Phuket | Home Bucha",
-    description:
-      "I brew sparkling kombucha in Phuket, Thailand. Original, Passion Fruit, Pandan and more at Sunday Market Old Town. Call, LINE or email.",
-    h1: "Naturally sparkling kombucha, brewed in Phuket",
-  },
-  th: {
-    title: "คอมบูชาหมักเองที่ภูเก็ต | Home Bucha",
-    description:
-      "Home Bucha คอมบูชาหมักเองที่ภูเก็ต ชาหมักซ่าเบา ๆ รสดั้งเดิม เสาวรส ใบเตย ที่ตลาดวันอาทิตย์เมืองเก่า ทัก LINE หรือโทร 088-392-2276",
-    h1: "คอมบูชาหมักเองที่ภูเก็ต",
-  },
-};
-
-const legalMeta = {
-  privacy: {
-    en: {
-      title: "Privacy Policy | Home Bucha Phuket",
-      description:
-        "How Home Bucha in Phuket handles contact messages, language storage, Google Tag Manager, and third-party maps or videos.",
-      h1: "Privacy Policy",
-    },
-    th: {
-      title: "นโยบายความเป็นส่วนตัว | Home Bucha ภูเก็ต",
-      description:
-        "นโยบายความเป็นส่วนตัวของ Home Bucha ที่ภูเก็ต เรื่องข้อความ การจำภาษา Google Tag Manager และบริการอื่นบนเว็บ",
-      h1: "นโยบายความเป็นส่วนตัว",
-    },
-  },
-  terms: {
-    en: {
-      title: "Terms & Conditions | Home Bucha Phuket",
-      description:
-        "Terms for buying Home Bucha craft kombucha in Phuket: storage, orders, wholesale, Sunday Market sales, and website information.",
-      h1: "Terms & Conditions",
-    },
-    th: {
-      title: "ข้อกำหนดและเงื่อนไข | Home Bucha ภูเก็ต",
-      description:
-        "ข้อกำหนดการซื้อคอมบูชา Home Bucha ที่ภูเก็ต ทั้งการเก็บรักษา การสั่งซื้อ ขายส่ง การขายที่ตลาดวันอาทิตย์ และข้อมูลบนเว็บ",
-      h1: "ข้อกำหนดและเงื่อนไข",
-    },
-  },
-};
-
-function read(name) {
-  return fs.readFileSync(path.join(root, name), "utf8");
+function homeMeta(lang) {
+  const strings = homeData.copy[lang];
+  return {
+    title: strings.metaTitle,
+    description: strings.metaDescription,
+    h1: strings["hero.title"],
+  };
 }
 
-function write(rel, contents) {
-  const file = path.join(dist, rel);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, contents);
+function legalMeta(page, lang) {
+  const content = (page === "privacy" ? legalData.privacyCopy : legalData.termsCopy)[lang];
+  return {
+    title: content.title,
+    description: content.description,
+    h1: content.h1,
+  };
 }
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function linkifyLegal(text) {
-  return escapeHtml(text)
-    .replace(
-      /homebucha\.phuket@gmail\.com/g,
-      '<a href="mailto:homebucha.phuket@gmail.com">homebucha.phuket@gmail.com</a>'
-    )
-    .replace(/088-392-2276/g, '<a href="tel:+66883922276">088-392-2276</a>')
-    .replace(
-      /https:\/\/lin\.ee\/Ny1SDnQ/g,
-      '<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">lin.ee/Ny1SDnQ</a>'
-    )
-    .replace(
-      /@homebucha\.phuket/g,
-      '<a href="https://www.instagram.com/homebucha.phuket/" target="_blank" rel="noopener noreferrer">@homebucha.phuket</a>'
-    )
-    .replace(
-      /\bLINE\b/g,
-      '<a href="https://lin.ee/Ny1SDnQ" target="_blank" rel="noopener noreferrer">LINE</a>'
-    );
-}
-
-function loadHomeData() {
-  const src = read("script.js");
-  const start = src.indexOf("const copy =");
-  const end = src.indexOf("function siteOrigin");
-  if (start < 0 || end < 0) throw new Error("Could not read homepage copy from script.js");
-  return new Function(`${src.slice(start, end)}; return { copy, flavourGroups, faqs };`)();
-}
-
-function loadLegalData() {
-  const src = read("legal.js");
-  const end = src.indexOf("function pagePath");
-  if (end < 0) throw new Error("Could not read legal copy from legal.js");
-  return new Function(`${src.slice(0, end)}; return { legalCopy, termsCopy, privacyCopy };`)();
-}
-
-const homeData = loadHomeData();
-const legalData = loadLegalData();
 
 const imageAlts = {
   en: homeData.copy.en,
@@ -267,9 +190,9 @@ function homeSchema(lang) {
         description: strings.metaDescription,
         url: `${origin}/`,
         image: [image, `${origin}/images/logo.webp`, `${origin}/images/stall-serving.webp`],
-        telephone: "+66883922276",
-        email: "homebucha.phuket@gmail.com",
-        founder: { "@type": "Person", name: "Adam" },
+        telephone: site.phone,
+        email: site.email,
+        founder: { "@type": "Person", name: site.maker },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Wichit",
@@ -278,18 +201,18 @@ function homeSchema(lang) {
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 7.8858769,
-          longitude: 98.3905459,
+          latitude: site.geo.lat,
+          longitude: site.geo.lng,
         },
         areaServed: { "@type": "AdministrativeArea", name: "Phuket" },
         knowsLanguage: ["en", "th"],
-        sameAs: ["https://www.instagram.com/homebucha.phuket/", "https://lin.ee/Ny1SDnQ"],
+        sameAs: site.sameAs,
         contactPoint: [
           {
             "@type": "ContactPoint",
             contactType: "customer service",
-            telephone: "+66883922276",
-            email: "homebucha.phuket@gmail.com",
+            telephone: site.phone,
+            email: site.email,
             availableLanguage: ["English", "Thai"],
           },
         ],
@@ -383,7 +306,7 @@ function homeSchema(lang) {
 }
 
 function legalSchema(lang, page) {
-  const meta = legalMeta[page][lang];
+  const meta = legalMeta(page, lang);
   const pageUrl = `${origin}${pagePath(lang, page)}`;
   return {
     "@context": "https://schema.org",
@@ -417,16 +340,6 @@ function prerenderLegalSections(html, lang, page) {
   );
 }
 
-function pagePath(lang, page) {
-  const prefix = lang === "th" ? "/th" : "";
-  if (page === "privacy") return `${prefix}/privacy/`;
-  if (page === "terms") return `${prefix}/terms/`;
-  if (page === "about") return `${prefix}/about/`;
-  if (page === "contact") return `${prefix}/contact/`;
-  if (page === "pricing") return `${prefix}/pricing/`;
-  return prefix ? `${prefix}/` : "/";
-}
-
 function setLangSwitch(html, lang, page) {
   const languageLabel = lang === "th" ? "ภาษา" : "Language";
   return html.replace(
@@ -439,7 +352,7 @@ function setLangSwitch(html, lang, page) {
 }
 
 function localizeHome(html, lang) {
-  const meta = homeMeta[lang];
+  const meta = homeMeta(lang);
   const url = `${origin}${pagePath(lang, "home")}`;
   let out = html
     .replace('<html lang="en">', `<html lang="${lang}">`)
@@ -535,7 +448,7 @@ function localizeHome(html, lang) {
 }
 
 function localizeLegal(html, lang, page) {
-  const meta = legalMeta[page][lang];
+  const meta = legalMeta(page, lang);
   const url = `${origin}${pagePath(lang, page)}`;
   let out = html
     .replace('<html lang="en">', `<html lang="${lang}">`)
@@ -603,25 +516,6 @@ function localizeLegal(html, lang, page) {
   out = applyI18n(out, legalData.legalCopy[lang]);
   out = localizeImageAlts(setLangSwitch(out, lang, page), lang);
   return out;
-}
-
-function redirectPage(target) {
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="canonical" href="${origin}${target}" />
-  <meta http-equiv="refresh" content="0; url=${target}" />
-  <meta name="robots" content="noindex, follow" />
-  <title>Redirecting to Home Bucha</title>
-  <script>location.replace(${JSON.stringify(target)} + location.hash);</script>
-</head>
-<body>
-  <p><a href="${target}">Home Bucha</a></p>
-</body>
-</html>
-`;
 }
 
 function buildPages() {

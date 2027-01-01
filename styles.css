@@ -942,17 +942,6 @@ body.nav-open .menu-toggle span:last-child {
   box-shadow: var(--shadow);
 }
 
-.wholesale-note {
-  margin: 0.9rem 0 0;
-  padding: 0.7rem 0.85rem;
-  border-radius: 0.9rem;
-  background: rgba(224, 106, 58, 0.1);
-  border: 1px solid rgba(224, 106, 58, 0.28);
-  color: var(--terracotta-deep);
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
 .enquiry {
   margin: 1.15rem 0 0;
   display: grid;

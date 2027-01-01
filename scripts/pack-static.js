@@ -3,15 +3,16 @@ const path = require("path");
 const { spawnSync } = require("child_process");
 const { buildPages } = require("./build-pages");
 const { buildAgentPages } = require("./build-agent-pages");
+const { root, dist } = require("./lib");
 
-const root = path.join(__dirname, "..");
-const dist = path.join(root, "dist");
 const imagesDir = path.join(root, "images");
 
 const files = [
   "styles.css",
   "script.js",
+  "content.js",
   "legal.js",
+  "legal-content.js",
   "cookies.js",
   "seo-config.js",
   "webmcp.js",

@@ -1,32 +1,20 @@
 (function () {
-  const flavours = [
-    { en: "Original", th: "ดั้งเดิม" },
-    { en: "Hibiscus", th: "กระเจี๊ยบแดง" },
-    { en: "Passion Fruit", th: "เสาวรส" },
-    { en: "Lemon Mint", th: "เลมอนมินต์" },
-    { en: "Black Goji Berry", th: "เก๋ากี้ดำ" },
-    { en: "Ginger", th: "ขิง" },
-    { en: "Lemongrass", th: "ตะไคร้" },
-    { en: "White Turmeric", th: "ขมิ้นขาว" },
-    { en: "Pandan", th: "ใบเตย" },
-    { en: "Butterfly Pea", th: "อัญชัน" },
-    { en: "Chamomile", th: "คาโมมายล์" },
-    { en: "Rose & Beetroot", th: "กุหลาบบีทรูท" },
-    { en: "Lavender", th: "ลาเวนเดอร์" },
-    { en: "Chrysanthemum", th: "เก๊กฮวย" },
-    { en: "Tom Yum Inspired", th: "ต้มยำ" },
-  ];
+  const site = window.HB_SITE || {};
+  const flavours = ((window.HB_CONTENT && window.HB_CONTENT.flavourGroups) || [])
+    .flatMap((group) => group.items.map((item) => ({ en: item.en, th: item.th })));
 
   const contact = {
-    phone: "088-392-2276",
-    phoneE164: "+66883922276",
-    email: "homebucha.phuket@gmail.com",
-    line: "https://lin.ee/Ny1SDnQ",
-    instagram: "https://www.instagram.com/homebucha.phuket/",
-    instagramHandle: "@homebucha.phuket",
-    market: "Phuket Old Town Sunday Night Market Walking Street",
-    hours: "Sunday, typically 16:00–22:00; confirm on the day",
-    area: "Wichit, Phuket, Thailand",
+    phone: site.phoneDisplay || "088-392-2276",
+    phoneE164: site.phone || "+66883922276",
+    email: site.email || "homebucha.phuket@gmail.com",
+    line: site.line || "https://lin.ee/Ny1SDnQ",
+    instagram: site.instagram || "https://www.instagram.com/homebucha.phuket/",
+    instagramHandle: site.instagramHandle || "@homebucha.phuket",
+    market: site.market || "Phuket Old Town Sunday Night Market Walking Street",
+    hours: site.hours || "Sunday, typically 16:00–22:00; confirm on the day",
+    area: site.area || "Wichit, Phuket, Thailand",
+    origin: (site.origin || "https://homebuchaphuket.shop").replace(/\/$/, ""),
+    maker: site.maker || "Adam",
   };
 
   function pageLang() {
@@ -62,7 +50,7 @@
     return textResult(
       [
         "Home Bucha contact",
-        "Maker: Adam",
+        "Maker: " + contact.maker,
         "Phone: " + contact.phone + " (" + contact.phoneE164 + ")",
         "Email: " + contact.email,
         "LINE: " + contact.line,
@@ -70,7 +58,7 @@
         "Brewed in: " + contact.area,
         "Market: " + contact.market,
         "Hours: " + contact.hours,
-        "Contact page: https://homebuchaphuket.shop" + prefix() + "/contact/",
+        "Contact page: " + contact.origin + prefix() + "/contact/",
       ].join("\n")
     );
   }
@@ -81,10 +69,10 @@
         "Home Bucha pricing",
         "Bottles are 190 ml and should be kept refrigerated.",
         "This website does not publish a fixed bottle price.",
-        "Price, availability, pickup and delivery are confirmed when Adam replies.",
+        "Price, availability, pickup and delivery are confirmed when " + contact.maker + " replies.",
         "Sales in Phuket are in Thai baht (THB).",
         "Wholesale for cafes and restaurants is quoted on request.",
-        "Pricing page: https://homebuchaphuket.shop" + prefix() + "/pricing/",
+        "Pricing page: " + contact.origin + prefix() + "/pricing/",
       ].join("\n")
     );
   }
@@ -126,8 +114,8 @@
 
     const intro =
       type === "wholesale"
-        ? "Hi Adam — I’d like Home Bucha for my cafe / restaurant."
-        : "Hi Adam — I’d like to order Home Bucha.";
+        ? "Hi " + contact.maker + " — I’d like Home Bucha for my cafe / restaurant."
+        : "Hi " + contact.maker + " — I’d like to order Home Bucha.";
     const body = intro + "\n\nDetails:\n" + details;
     const mailto =
       "mailto:" +

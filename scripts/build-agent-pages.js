@@ -1,35 +1,12 @@
-const fs = require("fs");
-const path = require("path");
-
-const root = path.join(__dirname, "..");
-const dist = path.join(root, "dist");
-const origin = "https://homebuchaphuket.shop";
-
-function write(rel, contents) {
-  const file = path.join(dist, rel);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, contents);
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function pagePath(lang, page) {
-  const prefix = lang === "th" ? "/th" : "";
-  if (page === "home") return prefix ? `${prefix}/` : "/";
-  return `${prefix}/${page}/`;
-}
-
-function mdPath(lang, page) {
-  const prefix = lang === "th" ? "/th" : "";
-  if (page === "home") return `${prefix}/index.md`;
-  return `${prefix}/${page}.md`;
-}
+const legalData = require("../legal-content.js");
+const {
+  origin,
+  write,
+  escapeHtml,
+  pagePath,
+  mdPath,
+  redirectPage,
+} = require("./lib");
 
 const infoPages = {
   about: {
@@ -365,6 +342,8 @@ function infoHtml(lang, page) {
     <p>${lang === "th" ? "หมักที่วิชิต ภูเก็ต" : "Brewed in Wichit, Phuket, Thailand"}</p>
     <p>© 2027 Home Bucha</p>
   </footer>
+  <script src="/seo-config.js"></script>
+  <script src="/content.js"></script>
   <script src="/webmcp.js"></script>
   <script src="/cookies.js"></script>
 </body>
@@ -468,15 +447,7 @@ function legalMarkdown(lang, page, legalData) {
   return lines.join("\n");
 }
 
-function loadLegalData() {
-  const src = fs.readFileSync(path.join(root, "legal.js"), "utf8");
-  const end = src.indexOf("function pagePath");
-  if (end < 0) throw new Error("Could not read legal copy from legal.js");
-  return new Function(`${src.slice(0, end)}; return { privacyCopy, termsCopy };`)();
-}
-
 function buildAgentPages() {
-  const legalData = loadLegalData();
   for (const lang of ["en", "th"]) {
     const prefix = lang === "th" ? "th/" : "";
     write(`${prefix}index.md`, homeMarkdown(lang));
@@ -487,9 +458,9 @@ function buildAgentPages() {
     write(`${prefix}terms.md`, legalMarkdown(lang, "terms", legalData));
     write(`${prefix}privacy.md`, legalMarkdown(lang, "privacy", legalData));
   }
-  write("en/about/index.html", `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><link rel="canonical" href="${origin}/about/" /><meta http-equiv="refresh" content="0; url=/about/" /><title>Redirecting</title></head><body><p><a href="/about/">About Home Bucha</a></p></body></html>\n`);
-  write("en/contact/index.html", `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><link rel="canonical" href="${origin}/contact/" /><meta http-equiv="refresh" content="0; url=/contact/" /><title>Redirecting</title></head><body><p><a href="/contact/">Contact Home Bucha</a></p></body></html>\n`);
-  write("en/pricing/index.html", `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><link rel="canonical" href="${origin}/pricing/" /><meta http-equiv="refresh" content="0; url=/pricing/" /><title>Redirecting</title></head><body><p><a href="/pricing/">Home Bucha pricing</a></p></body></html>\n`);
+  write("en/about/index.html", redirectPage("/about/"));
+  write("en/contact/index.html", redirectPage("/contact/"));
+  write("en/pricing/index.html", redirectPage("/pricing/"));
 }
 
 if (require.main === module) buildAgentPages();

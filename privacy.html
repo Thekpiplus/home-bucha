@@ -134,11 +134,13 @@
     <p>© <span id="year"></span> Home Bucha</p>
   </footer>
 
+  <script src="/seo-config.js"></script>
+  <script src="/legal-content.js"></script>
   <script src="/legal.js"></script>
   <script src="/cookies.js"></script>
   <script>
     document.getElementById("year").textContent = String(new Date().getFullYear());
-    window.HB_LEGAL.setupLegalLang(window.HB_LEGAL.privacyCopy);
+    window.HB_LEGAL.setupLegalLang();
     window.HB_LEGAL.renderLegalPage(window.HB_LEGAL.privacyCopy);
   </script>
 </body>

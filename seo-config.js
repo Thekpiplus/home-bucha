@@ -1,5 +1,5 @@
-/* Update SITE_ORIGIN to your live domain before submitting sitemaps / Search Console. */
-window.HB_SITE = {
+/* Shared site details for the browser and the pack scripts. */
+const HB_SITE = {
   origin: "https://homebuchaphuket.shop",
   name: "Home Bucha",
   phone: "+66883922276",
@@ -11,6 +11,7 @@ window.HB_SITE = {
   maker: "Adam",
   area: "Wichit, Phuket, Thailand",
   market: "Phuket Old Town Sunday Night Market Walking Street",
+  hours: "Sunday, typically 16:00–22:00; confirm on the day",
   geo: {
     lat: 7.8858769,
     lng: 98.3905459,
@@ -20,3 +21,6 @@ window.HB_SITE = {
     "https://lin.ee/Ny1SDnQ",
   ],
 };
+
+if (typeof window !== "undefined") window.HB_SITE = HB_SITE;
+if (typeof module !== "undefined" && module.exports) module.exports = HB_SITE;
