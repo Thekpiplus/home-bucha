@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Prefer the apex domain
+RewriteCond %{HTTP_HOST} ^www\.homebuchaphuket\.shop$ [NC]
+RewriteRule ^ https://homebuchaphuket.shop%{REQUEST_URI} [R=301,L]
+
+# Keep source and project files off the public site
+RewriteRule ^(?:Photo|node_modules)(?:/|$) - [F,L]
+RewriteRule ^(?:package(?:-lock)?\.json|\.gitignore|\.git) - [F,L]

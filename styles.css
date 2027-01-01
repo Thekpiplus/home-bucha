@@ -21,10 +21,10 @@
   --block-gap: clamp(1rem, 3vw, 1.5rem);
   --card-pad: clamp(0.95rem, 2.8vw, 1.2rem);
   --sticky-bar-h: 4.35rem;
-  --font-display: "Baloo 2", "Grandstander", "Pattaya", system-ui, sans-serif;
+  --font-display: "Baloo 2", "Pattaya", system-ui, sans-serif;
   --font-body: "Figtree", "Bai Jamjuree", system-ui, sans-serif;
-  --font-script: "Caveat", "Charm", cursive;
-  --font-craft: "Baloo 2", "Grandstander", system-ui, sans-serif;
+  --font-script: "Caveat", "Pattaya", cursive;
+  --font-craft: "Baloo 2", system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --touch: 2.75rem;
 }
@@ -623,7 +623,8 @@ body.nav-open .menu-toggle span:last-child {
 
 /* Flavours */
 .flavour-art {
-  margin: 0 0 var(--block-gap);
+  margin: 0 auto var(--block-gap);
+  max-width: 22rem;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
@@ -632,6 +633,13 @@ body.nav-open .menu-toggle span:last-child {
 
 .flavour-art img {
   width: 100%;
+  height: auto;
+}
+
+@media (min-width: 840px) {
+  .flavour-art {
+    max-width: 26rem;
+  }
 }
 
 .flavour-groups {
@@ -818,9 +826,9 @@ body.nav-open .menu-toggle span:last-child {
 
 .story-band-inner img {
   width: 100%;
-  height: clamp(11rem, 42vw, 14rem);
+  height: clamp(14rem, 52vw, 18rem);
   object-fit: cover;
-  object-position: center top;
+  object-position: center 42%;
 }
 
 .story-band-copy {
@@ -1461,7 +1469,7 @@ html[lang="th"] .section h2 {
 
 html[lang="th"] .script-line,
 html[lang="th"] .footer-tagline {
-  font-family: "Charm", "Caveat", cursive;
+  font-family: "Pattaya", "Caveat", cursive;
   font-weight: 700;
 }
 
@@ -1529,7 +1537,7 @@ html[lang="th"] .flavour-chip {
   }
 
   .story-band-inner img {
-    height: 13.5rem;
+    height: 16.5rem;
   }
 
   .contact-actions {
@@ -1543,19 +1551,30 @@ html[lang="th"] .flavour-chip {
   }
 
   .find-gallery {
-    grid-template-columns: 1.4fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-rows: auto;
     gap: 0.85rem;
+    min-height: 0;
+  }
+
+  .find-shot,
+  .find-shot-main {
+    min-height: 0;
+    height: auto;
   }
 
   .find-shot-main {
-    grid-row: 1 / span 2;
+    grid-row: auto;
   }
 
   .find-shot-main img,
   .find-shot img {
-    aspect-ratio: auto;
-    min-height: 100%;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center;
   }
 
   .find-map {

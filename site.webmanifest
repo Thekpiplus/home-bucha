@@ -9,8 +9,8 @@
   "lang": "en",
   "icons": [
     {
-      "src": "assets/logo.png",
-      "sizes": "873x975",
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     }

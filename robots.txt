@@ -23,6 +23,6 @@ User-agent: Bytespider
 Allow: /
 
 # AI / answer-engine context file
-# https://homebucha.com/llms.txt
+# https://homebuchaphuket.shop/llms.txt
 
-Sitemap: https://homebucha.com/sitemap.xml
+Sitemap: https://homebuchaphuket.shop/sitemap.xml

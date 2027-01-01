@@ -4,7 +4,7 @@ const legalCopy = {
     "nav.terms": "Terms",
     "nav.privacy": "Privacy",
     "legal.back": "Back to Home Bucha",
-    "legal.updated": "Last updated: 6 November 2026",
+    "legal.updated": "Last updated: 1 January 2027",
     "footer.place": "Brewed in Wichit, Phuket, Thailand",
   },
   th: {
@@ -12,7 +12,7 @@ const legalCopy = {
     "nav.terms": "เงื่อนไข",
     "nav.privacy": "ความเป็นส่วนตัว",
     "legal.back": "กลับไป Home Bucha",
-    "legal.updated": "อัปเดตล่าสุด: 6 พฤศจิกายน 2026",
+    "legal.updated": "อัปเดตล่าสุด: 1 มกราคม 2027",
     "footer.place": "หมักที่วิชิต ภูเก็ต",
   },
 };
@@ -214,8 +214,8 @@ function setAttr(selector, attr, value) {
 function renderLegalPage(pageCopy) {
   const content = pageCopy[currentLang];
   const path = window.location.pathname.split("/").pop() || "terms.html";
-  const origin = "https://homebucha.com";
-  const pageUrl = `${origin}/${path}?lang=${currentLang}`;
+  const origin = "https://homebuchaphuket.shop";
+  const pageUrl = `${origin}/${path}`;
 
   document.title = content.title;
   setAttr('meta[name="description"]', "content", content.description);
@@ -261,7 +261,7 @@ function renderLegalPage(pageCopy) {
       inLanguage: currentLang,
       isPartOf: { "@id": `${origin}/#website` },
       about: { "@id": `${origin}/#business` },
-      dateModified: "2026-11-06",
+      dateModified: "2027-01-01",
     });
   }
 

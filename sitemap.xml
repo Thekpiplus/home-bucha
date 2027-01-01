@@ -2,47 +2,47 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://homebucha.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebucha.com/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="th" href="https://homebucha.com/?lang=th" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebucha.com/" />
-    <lastmod>2026-11-06</lastmod>
+    <loc>https://homebuchaphuket.shop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://homebucha.com/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebucha.com/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="th" href="https://homebucha.com/?lang=th" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebucha.com/" />
-    <lastmod>2026-11-06</lastmod>
+    <loc>https://homebuchaphuket.shop/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://homebucha.com/?lang=th</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebucha.com/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="th" href="https://homebucha.com/?lang=th" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebucha.com/" />
-    <lastmod>2026-11-06</lastmod>
+    <loc>https://homebuchaphuket.shop/?lang=th</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://homebucha.com/terms.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebucha.com/terms.html?lang=en" />
-    <xhtml:link rel="alternate" hreflang="th" href="https://homebucha.com/terms.html?lang=th" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebucha.com/terms.html" />
-    <lastmod>2026-11-06</lastmod>
+    <loc>https://homebuchaphuket.shop/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/terms.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/terms.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/terms.html" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://homebucha.com/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://homebucha.com/privacy.html?lang=en" />
-    <xhtml:link rel="alternate" hreflang="th" href="https://homebucha.com/privacy.html?lang=th" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebucha.com/privacy.html" />
-    <lastmod>2026-11-06</lastmod>
+    <loc>https://homebuchaphuket.shop/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homebuchaphuket.shop/privacy.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://homebuchaphuket.shop/privacy.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homebuchaphuket.shop/privacy.html" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

@@ -1,6 +1,6 @@
 /* Update SITE_ORIGIN to your live domain before submitting sitemaps / Search Console. */
 window.HB_SITE = {
-  origin: "https://homebucha.com",
+  origin: "https://homebuchaphuket.shop",
   name: "Home Bucha",
   phone: "+66883922276",
   phoneDisplay: "088-392-2276",

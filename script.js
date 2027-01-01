@@ -314,7 +314,7 @@ function siteOrigin() {
   if (window.location.protocol.startsWith("http")) {
     return window.location.origin;
   }
-  return (configured || "https://homebucha.com").replace(/\/$/, "");
+  return (configured || "https://homebuchaphuket.shop").replace(/\/$/, "");
 }
 
 function langFromUrl() {
@@ -334,7 +334,7 @@ function setMeta(selector, attr, value) {
 function updateSeo(lang) {
   const strings = copy[lang];
   const origin = siteOrigin();
-  const pageUrl = `${origin}/?lang=${lang}`;
+  const pageUrl = `${origin}/`;
   const image = `${origin}/assets/stall-front.jpg`;
 
   document.title = strings.metaTitle;
@@ -498,8 +498,8 @@ function updateSchema(lang, origin, pageUrl, image) {
       },
       {
         "@type": "WebPage",
-        "@id": `${pageUrl}#webpage`,
-        url: pageUrl,
+        "@id": `${origin}/#webpage`,
+        url: `${origin}/`,
         name: copy[lang].metaTitle,
         description: copy[lang].metaDescription,
         isPartOf: { "@id": `${origin}/#website` },

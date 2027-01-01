@@ -5,9 +5,11 @@
   "description": "Home Bucha — static website",
   "scripts": {
     "dev": "serve -l 3000",
-    "start": "serve -l 3000"
+    "start": "serve -l 3000",
+    "pack": "node scripts/pack-static.js"
   },
   "devDependencies": {
-    "serve": "^14.2.4"
+    "serve": "^14.2.4",
+    "sharp": "^0.35.6"
   }
 }
