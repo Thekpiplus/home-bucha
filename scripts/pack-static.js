@@ -19,6 +19,7 @@ const files = [
   "site.webmanifest",
   "404.html",
   "favicon.ico",
+  "googleae982971d2c000ce.html",
   ".htaccess",
 ];
 
