@@ -11,6 +11,7 @@ const files = [
   "styles.css",
   "script.js",
   "legal.js",
+  "cookies.js",
   "seo-config.js",
   "robots.txt",
   "sitemap.xml",

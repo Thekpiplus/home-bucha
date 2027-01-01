@@ -55,6 +55,49 @@ function write(rel, contents) {
   fs.writeFileSync(file, contents);
 }
 
+const imageAlts = {
+  en: {
+    "alt.logo": "Home Bucha logo",
+    "alt.hero": "Pouring Home Bucha craft kombucha at the Sunday Market stall in Phuket Old Town",
+    "alt.about": "Pouring Home Bucha craft kombucha at Sunday Market in Phuket Old Town",
+    "alt.flavours": "Home Bucha flavour label collection",
+    "alt.stallFront": "Home Bucha craft kombucha stall with bottles on ice and brand signage",
+    "alt.stallServing": "Serving Home Bucha at the market stall near On On Hotel",
+    "alt.market": "Sunday Market street in Phuket Old Town near the Home Bucha stall",
+    "alt.bottles": "Home Bucha bottles with craft labels",
+    "alt.lineQr": "QR code to message Home Bucha on LINE",
+    "alt.igQr": "QR code to message Home Bucha on Instagram",
+  },
+  th: {
+    "alt.logo": "โลโก้ Home Bucha",
+    "alt.hero": "กำลังรินคอมบูชา Home Bucha ที่แผงตลาดวันอาทิตย์ เมืองเก่าภูเก็ต",
+    "alt.about": "กำลังรินคอมบูชาคราฟต์ Home Bucha ที่ตลาดวันอาทิตย์ เมืองเก่าภูเก็ต",
+    "alt.flavours": "รวมฉลากรสชาติคอมบูชา Home Bucha",
+    "alt.stallFront": "แผงคอมบูชา Home Bucha มีขวดแช่น้ำแข็งและป้ายร้าน",
+    "alt.stallServing": "กำลังเสิร์ฟ Home Bucha ที่แผงตลาดใกล้โรงแรมออน ออน",
+    "alt.market": "ถนนตลาดวันอาทิตย์ เมืองเก่าภูเก็ต ใกล้แผง Home Bucha",
+    "alt.bottles": "ขวดคอมบูชา Home Bucha พร้อมฉลากคราฟต์",
+    "alt.lineQr": "คิวอาร์โค้ดสำหรับทัก Home Bucha ทาง LINE",
+    "alt.igQr": "คิวอาร์โค้ดสำหรับทัก Home Bucha ทาง Instagram",
+  },
+};
+
+const ogImageAlt = {
+  en: "Home Bucha craft kombucha stall at Phuket Old Town Sunday Market",
+  th: "แผงคอมบูชาคราฟต์ Home Bucha ที่ตลาดวันอาทิตย์ เมืองเก่าภูเก็ต",
+};
+
+function localizeImageAlts(html, lang) {
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    const keyMatch = tag.match(/data-i18n-alt="([^"]+)"/);
+    if (!keyMatch) return tag;
+    const alt = imageAlts[lang][keyMatch[1]];
+    if (!alt) return tag;
+    if (/\balt="[^"]*"/.test(tag)) return tag.replace(/\balt="[^"]*"/, `alt="${alt}"`);
+    return tag.replace("<img", `<img alt="${alt}"`);
+  });
+}
+
 function pagePath(lang, page) {
   const prefix = lang === "th" ? "/th" : "";
   if (page === "privacy") return `${prefix}/privacy/`;
@@ -125,9 +168,13 @@ function localizeHome(html, lang) {
     .replaceAll('href="/terms/"', `href="${pagePath(lang, "terms")}"`)
     .replaceAll('href="/privacy/"', `href="${pagePath(lang, "privacy")}"`)
     .replaceAll('href="/"', `href="${pagePath(lang, "home")}"`)
-    .replaceAll('href="/th/"', `href="${pagePath("th", "home")}"`);
+    .replaceAll('href="/th/"', `href="${pagePath("th", "home")}"`)
+    .replace(
+      /<meta property="og:image:alt" content="[^"]*" \/>/,
+      `<meta property="og:image:alt" content="${ogImageAlt[lang]}" />`
+    );
 
-  out = setLangSwitch(out, lang, "home");
+  out = localizeImageAlts(setLangSwitch(out, lang, "home"), lang);
   return out;
 }
 
@@ -171,7 +218,7 @@ function localizeLegal(html, lang, page) {
     .replaceAll('href="/th/terms/"', `href="${pagePath("th", "terms")}"`)
     .replaceAll('href="/th/privacy/"', `href="${pagePath("th", "privacy")}"`);
 
-  out = setLangSwitch(out, lang, page);
+  out = localizeImageAlts(setLangSwitch(out, lang, page), lang);
   return out;
 }
 

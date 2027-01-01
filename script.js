@@ -94,6 +94,16 @@ const copy = {
     "footer.terms": "Terms & Conditions",
     "footer.privacy": "Privacy Policy",
     "contact.lineShort": "LINE",
+    "alt.logo": "Home Bucha logo",
+    "alt.hero": "Pouring Home Bucha craft kombucha at the Sunday Market stall in Phuket Old Town",
+    "alt.about": "Pouring Home Bucha craft kombucha at Sunday Market in Phuket Old Town",
+    "alt.flavours": "Home Bucha flavour label collection",
+    "alt.stallFront": "Home Bucha craft kombucha stall with bottles on ice and brand signage",
+    "alt.stallServing": "Serving Home Bucha at the market stall near On On Hotel",
+    "alt.market": "Sunday Market street in Phuket Old Town near the Home Bucha stall",
+    "alt.bottles": "Home Bucha bottles with craft labels",
+    "alt.lineQr": "QR code to message Home Bucha on LINE",
+    "alt.igQr": "QR code to message Home Bucha on Instagram",
     metaTitle: "Kombucha in Phuket | Home Bucha",
     metaDescription:
       "I brew craft kombucha in Phuket — Home Bucha. Naturally sparkling tea: Original, Passion Fruit, Pandan and more at Sunday Market Old Town. Call, LINE, Instagram or email.",
@@ -192,6 +202,16 @@ const copy = {
     "footer.terms": "ข้อกำหนดและเงื่อนไข",
     "footer.privacy": "นโยบายความเป็นส่วนตัว",
     "contact.lineShort": "LINE",
+    "alt.logo": "โลโก้ Home Bucha",
+    "alt.hero": "กำลังรินคอมบูชา Home Bucha ที่แผงตลาดวันอาทิตย์ เมืองเก่าภูเก็ต",
+    "alt.about": "กำลังรินคอมบูชาคราฟต์ Home Bucha ที่ตลาดวันอาทิตย์ เมืองเก่าภูเก็ต",
+    "alt.flavours": "รวมฉลากรสชาติคอมบูชา Home Bucha",
+    "alt.stallFront": "แผงคอมบูชา Home Bucha มีขวดแช่น้ำแข็งและป้ายร้าน",
+    "alt.stallServing": "กำลังเสิร์ฟ Home Bucha ที่แผงตลาดใกล้โรงแรมออน ออน",
+    "alt.market": "ถนนตลาดวันอาทิตย์ เมืองเก่าภูเก็ต ใกล้แผง Home Bucha",
+    "alt.bottles": "ขวดคอมบูชา Home Bucha พร้อมฉลากคราฟต์",
+    "alt.lineQr": "คิวอาร์โค้ดสำหรับทัก Home Bucha ทาง LINE",
+    "alt.igQr": "คิวอาร์โค้ดสำหรับทัก Home Bucha ทาง Instagram",
     metaTitle: "คอมบูชาหมักเองที่ภูเก็ต | Home Bucha",
     metaDescription:
       "Home Bucha คอมบูชาหมักเองที่ภูเก็ต ชาหมักรสเปรี้ยวสดชื่น ซ่าเบา ๆ รสดั้งเดิม เสาวรส ใบเตย และอีกหลายรส ที่ตลาดวันอาทิตย์เมืองเก่า ทัก LINE อีเมล หรือโทร 088-392-2276",
@@ -573,6 +593,11 @@ function applyCopy(lang, { syncUrl = false } = {}) {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     const key = el.getAttribute("data-i18n-placeholder");
     if (strings[key]) el.setAttribute("placeholder", strings[key]);
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (strings[key]) el.setAttribute("alt", strings[key]);
   });
 
   syncLangButtons(lang);

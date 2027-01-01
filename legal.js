@@ -6,6 +6,7 @@ const legalCopy = {
     "legal.back": "Back to Home Bucha",
     "legal.updated": "Last updated: 1 January 2027",
     "footer.place": "Brewed in Wichit, Phuket, Thailand",
+    "alt.logo": "Home Bucha logo",
   },
   th: {
     "nav.home": "หน้าแรก",
@@ -14,6 +15,7 @@ const legalCopy = {
     "legal.back": "กลับไป Home Bucha",
     "legal.updated": "อัปเดตล่าสุด: 1 มกราคม 2027",
     "footer.place": "หมักที่วิชิต ภูเก็ต",
+    "alt.logo": "โลโก้ Home Bucha",
   },
 };
 
@@ -126,7 +128,7 @@ const privacyCopy = {
       },
       {
         h: "6. Cookies & tracking",
-        p: "We do not use advertising or analytics cookies on this site. Only basic browser storage for language may be used.",
+        p: "This site does not use advertising or analytics cookies. Your browser may keep a language choice and a note that you closed the cookie banner. Google Fonts, Maps, and YouTube may set their own cookies under their policies. You can close the banner anytime, or clear site data in your browser settings.",
       },
       {
         h: "7. Your requests",
@@ -165,7 +167,7 @@ const privacyCopy = {
       },
       {
         h: "6. คุกกี้และการติดตาม",
-        p: "เราไม่ได้ใช้คุกกี้โฆษณาหรือวิเคราะห์บนเว็บนี้ มีเพียงการเก็บภาษาในเบราว์เซอร์เท่านั้น",
+        p: "เว็บนี้ไม่ใช้คุกกี้โฆษณาหรือวิเคราะห์ เบราว์เซอร์อาจจำภาษาที่เลือก และจำว่าคุณปิดแถบคุกกี้แล้ว Google Fonts, Maps และ YouTube อาจตั้งคุกกี้ตามนโยบายของตน ปิดแถบได้ทุกเมื่อ หรือล้างข้อมูลเว็บในการตั้งค่าเบราว์เซอร์",
       },
       {
         h: "7. การขอข้อมูล",
@@ -238,6 +240,10 @@ function applyLegalShell(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (strings[key]) el.textContent = strings[key];
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (strings[key]) el.setAttribute("alt", strings[key]);
   });
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     const active = btn.dataset.lang === lang;
