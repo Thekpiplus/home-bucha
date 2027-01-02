@@ -1,0 +1,40 @@
+# Home Bucha
+
+> Craft kombucha I brew in Phuket, Thailand. Naturally fermented sparkling tea, sold as 190 ml bottles and poured at Sunday Market in Phuket Old Town.
+
+Home Bucha is my small craft kombucha brand from Wichit, Phuket. I brew the tea, then sell bottles and pour at Phuket Old Town Sunday Night Market Walking Street. This file points agents at the markdown pages for the site.
+
+Base URL: https://homebuchaphuket.shop/
+
+## Pages
+
+- [Home](https://homebuchaphuket.shop/index.md): English homepage with flavours, method, market and contact
+- [Home Thai](https://homebuchaphuket.shop/th/index.md): Thai homepage
+- [About](https://homebuchaphuket.shop/about.md): Who brews Home Bucha and how it is made
+- [About Thai](https://homebuchaphuket.shop/th/about.md): Thai about page
+- [Pricing](https://homebuchaphuket.shop/pricing.md): Bottle size, currency, and how prices are confirmed
+- [Pricing Thai](https://homebuchaphuket.shop/th/pricing.md): Thai pricing page
+- [Contact](https://homebuchaphuket.shop/contact.md): Phone, email, LINE, Instagram and market hours
+- [Contact Thai](https://homebuchaphuket.shop/th/contact.md): Thai contact page
+- [Terms](https://homebuchaphuket.shop/terms.md): Terms for orders, storage and wholesale
+- [Privacy](https://homebuchaphuket.shop/privacy.md): How contact messages and site data are handled
+
+## HTML pages
+
+- [About](https://homebuchaphuket.shop/about/): About Home Bucha
+- [Pricing](https://homebuchaphuket.shop/pricing/): Pricing
+- [Contact](https://homebuchaphuket.shop/contact/): Contact
+- [Terms](https://homebuchaphuket.shop/terms/): Terms and Conditions
+- [Privacy](https://homebuchaphuket.shop/privacy/): Privacy Policy
+- [Thai home](https://homebuchaphuket.shop/th/): Thai homepage
+
+## Agent resources
+
+- [MCP server card](https://homebuchaphuket.shop/.well-known/mcp/server-card.json): MCP discovery document
+- [MCP endpoint](https://homebuchaphuket.shop/mcp.php): Streamable HTTP MCP server
+- [Sitemap](https://homebuchaphuket.shop/sitemap.xml): XML sitemap
+
+## Optional
+
+- [Terms Thai](https://homebuchaphuket.shop/th/terms.md): Thai terms
+- [Privacy Thai](https://homebuchaphuket.shop/th/privacy.md): Thai privacy policy

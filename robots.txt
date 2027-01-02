@@ -1,0 +1,34 @@
+# Content Signals Policy: https://contentsignals.org/
+# search: building a search index and providing search results
+# ai-input: using content as input for AI answers and grounding
+# ai-train: training or fine-tuning AI models
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# AI / answer-engine context file
+# https://homebuchaphuket.shop/llms.txt
+
+Sitemap: https://homebuchaphuket.shop/sitemap.xml

@@ -1,0 +1,99 @@
+RewriteEngine On
+ErrorDocument 404 /404.html
+
+AddDefaultCharset UTF-8
+AddType application/manifest+json .webmanifest
+AddType application/json .json
+AddType text/markdown .md
+AddType text/plain .txt
+AddType font/woff2 .woff2
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|webp|png|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Vary "Accept"
+</IfModule>
+
+# MCP discovery documents
+<IfModule mod_headers.c>
+  <Files "server-card.json">
+    Header set Content-Type "application/mcp-server-card+json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=3600"
+  </Files>
+  <Files "ai-catalog.json">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+  </Files>
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+  </FilesMatch>
+</IfModule>
+
+# Homepage agent discovery
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} == '/' || %{REQUEST_URI} == '/index.html' || %{REQUEST_URI} == '/index.md'">
+    Header always set Link "</llms.txt>; rel=describedby; type=text/plain, </index.md>; rel=alternate; type=text/markdown, </sitemap.xml>; rel=sitemap"
+  </If>
+</IfModule>
+
+# Browsers still request /favicon.ico
+RewriteRule ^favicon\.ico$ /images/favicon-32.webp [L]
+
+# Prefer the apex domain
+RewriteCond %{HTTP_HOST} ^www\.homebuchaphuket\.shop$ [NC]
+RewriteRule ^ https://homebuchaphuket.shop%{REQUEST_URI} [R=301,L]
+
+# MCP endpoint and recommended card path
+RewriteRule ^mcp/?$ /mcp.php [R=307,L]
+RewriteRule ^mcp/server-card/?$ /.well-known/mcp/server-card.json [L]
+RewriteRule ^\.well-known/mcp\.json$ /.well-known/mcp/server-card.json [L]
+
+# Markdown negotiation for agents
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^$ /index.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^index\.html$ /index.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^th/?$ /th/index.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^(about|contact|pricing|terms|privacy)/?$ /$1.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^th/(about|contact|pricing|terms|privacy)/?$ /th/$1.md [L]
+
+# Old /en/ language URLs
+RewriteRule ^en/?$ / [R=301,L]
+RewriteRule ^en/privacy/?$ /privacy/ [R=301,L]
+RewriteRule ^en/terms/?$ /terms/ [R=301,L]
+RewriteRule ^en/about/?$ /about/ [R=301,L]
+RewriteRule ^en/contact/?$ /contact/ [R=301,L]
+RewriteRule ^en/pricing/?$ /pricing/ [R=301,L]
+
+# Old language query URLs
+RewriteCond %{QUERY_STRING} (^|&)lang=th(&|$) [NC]
+RewriteRule ^$ /th/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^$ /? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=th(&|$) [NC]
+RewriteRule ^(?:privacy(?:\.html)?)/?$ /th/privacy/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(?:privacy(?:\.html)?)/?$ /privacy/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=th(&|$) [NC]
+RewriteRule ^(?:terms(?:\.html)?)/?$ /th/terms/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(?:terms(?:\.html)?)/?$ /terms/? [R=301,L]
+
+# Old .html page URLs
+RewriteRule ^privacy\.html$ /privacy/ [R=301,L]
+RewriteRule ^terms\.html$ /terms/ [R=301,L]
+RewriteRule ^about\.html$ /about/ [R=301,L]
+RewriteRule ^contact\.html$ /contact/ [R=301,L]
+RewriteRule ^pricing\.html$ /pricing/ [R=301,L]
+
+# Keep source, archive, and project files off the public site
+RewriteRule ^(?:images/(?:incoming|archive)|Photo|assets|node_modules)(?:/|$) - [F,L]
+RewriteRule ^(?:package(?:-lock)?\.json|\.gitignore|\.git) - [F,L]
