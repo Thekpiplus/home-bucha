@@ -346,6 +346,8 @@ ${fontPreloadHtml(lang)}
   <script src="/seo-config.js" defer></script>
   <script src="/content.js" defer></script>
   <script src="/webmcp.js" defer></script>
+  <script src="/vendor/lenis.min.js" defer></script>
+  <script src="/smooth-scroll.js" defer></script>
 </body>
 </html>
 `;

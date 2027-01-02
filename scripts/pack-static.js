@@ -20,6 +20,7 @@ const files = [
   "seo-config.js",
   "webmcp.js",
   "gtm-load.js",
+  "smooth-scroll.js",
   "mcp.php",
   "robots.txt",
   "sitemap.xml",
@@ -131,6 +132,7 @@ async function pack() {
   fs.writeFileSync(path.join(dist, "styles.css"), minifyCss(sourceCss));
   fs.writeFileSync(path.join(dist, "styles-th.css"), minifyCss(thaiStylesheet(sourceCss)));
   copyDir(fontsDir, path.join(dist, "fonts"));
+  copyDir(path.join(root, "vendor"), path.join(dist, "vendor"));
 
   buildPages();
   buildAgentPages();

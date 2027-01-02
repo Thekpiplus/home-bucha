@@ -435,11 +435,15 @@ function setupNav() {
   const closeNav = () => {
     document.body.classList.remove("nav-open");
     toggle.setAttribute("aria-expanded", "false");
+    if (window.HB_LENIS) window.HB_LENIS.start();
   };
 
   toggle.addEventListener("click", () => {
     const open = document.body.classList.toggle("nav-open");
     toggle.setAttribute("aria-expanded", String(open));
+    if (!window.HB_LENIS) return;
+    if (open) window.HB_LENIS.stop();
+    else window.HB_LENIS.start();
   });
 
   nav.querySelectorAll("a").forEach((link) => {
